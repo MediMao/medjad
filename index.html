@@ -1849,6 +1849,14 @@ body.printing .wm { display: none !important; }
 .acal .blank { display: block; }
 /* 1.6.2 (24 §4): Baseline (head table) · Psychosocial (D/C planning, one fact row) */
 .fact.s-baseline.has .lview { font-weight: 600; }
+/* 1.13.4 (feedback 7/12): Baseline / Psychosocial = several lines. Read view, read-only view and the archived case keep the line breaks and wrap long words;
+   the edit box is a textarea that grows with its text (Hist.growLine) — nothing runs out of the box. */
+.fact .lview, .fact .fval { overflow-wrap: anywhere; }
+.fact.s-baseline .lview, .fact.s-psychosocial .lview, .fact.s-baseline .fval, .fact.s-psychosocial .fval { white-space: pre-line; }
+.fact .redit .in.lta { width: 100%; min-height: 36px; padding: 7px 10px; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; }
+.fact .redit .ldone { margin-top: 2px; }
+.fact .redit .in.lta + .ldone { display: inline-block; }
+#printview .pv-base, #printview .pv-psy { white-space: pre-line; overflow-wrap: anywhere; }
 #printview .pv-psy { font-size: 7.25pt; color: #24323A; }
 #printview .pv-psy b { font-weight: 800; }
 /* 1.6.2 (24 §5–6): ↶ first in the tool bar (↷ too, except on phones) · Done kept apart from Improved (a tap meant for Done
@@ -2203,7 +2211,7 @@ button.atile:disabled { cursor: default; }
   var q = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('=');
     try { q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* bad escape */ } });
   var exec = String(window.MEDJAD_EXEC || '');
-  return { app_version: "1.13.3", pages: true,
+  return { app_version: "1.13.4", pages: true,
     exec_url: /^https:\/\/script\.google\.com\/[^\s"'<>]+\/exec$/.test(exec) || /^http:\/\/127\.0\.0\.1:\d+\//.test(exec) ? exec : '',
     public_url: location.origin + location.pathname,
     k: /^[0-9a-f]{64}$/.test(q.k || '') ? q.k : '', join: /^[0-9a-f]{12}$/.test(q.j || '') ? q.j : '',
@@ -6232,25 +6240,28 @@ var Keep = {
 };
 
 var Hist = {
-  MAX: 20000, LINE_MAX: { coverage: 200, allergy: 200, acp: 200, baseline: 200, psychosocial: 200 },
+  MAX: 20000, LINE_MAX: { coverage: 200, allergy: 200, acp: 200, baseline: 500, psychosocial: 500 },
+  MULTI: { baseline: 1, psychosocial: 1 },                    // 1.13.4 (feedback 7/12): short fields that wrap and take line breaks (a textarea that grows, not a one-line input)
   secs: {}, open: {},
   begin: function () { Hist.secs = {}; Hist.open = {}; Hist.udOpen = false; },
   mode: function () { return Store.get('histView') === 'heads' ? 'heads' : 'all'; },
 
   /** Register a field with Autosave. kind: 'rich' (textarea) | 'line' (one line input). */
   field: function (f, kind) {
-    var D = STR.DETAIL, p = Autosave.p, el = kind === 'rich'
+    var D = STR.DETAIL, p = Autosave.p, multi = kind === 'line' && !!Hist.MULTI[f], el = kind === 'rich'
       ? RichBox.makeAny({ label: D.SEC[f], placeholder: D.PHW[f], placeholderPlain: D.PH[f], max: Hist.MAX })   // r17: Word-like (plain text with marks underneath)
-      : U.el('input', { cls: 'in', autocomplete: 'off', maxlength: String(Hist.LINE_MAX[f] || 200), 'aria-label': D.SEC[f], placeholder: D.PH[f] });
+      : multi
+        ? U.el('textarea', { cls: 'in ta lta', rows: '1', autocomplete: 'off', maxlength: String(Hist.LINE_MAX[f] || 500), 'aria-label': D.SEC[f], placeholder: D.PH[f] })   // 1.13.4
+        : U.el('input', { cls: 'in', autocomplete: 'off', maxlength: String(Hist.LINE_MAX[f] || 200), 'aria-label': D.SEC[f], placeholder: D.PH[f] });
     el.value = p[f] || '';
     var s = Autosave.f[f] = { field: f, el: el, base: el.value, state: 'idle', timer: 0, sending: false, again: false, force: false, theirs: '',
                               note: U.el('div', { cls: 'conflict', hidden: 'hidden' }), savedAt: 0 };
-    el.addEventListener('input', function () { Autosave.typed(s); Hist.count(f); });
+    el.addEventListener('input', function () { Autosave.typed(s); Hist.count(f); if (multi) Hist.growLine(el); });
     el.addEventListener('blur', function () { Autosave.save(s); });
     if (kind === 'rich') el.addEventListener('rbcaret', function () { var sec = Hist.secs[f], d = RichBox.line(); if (sec && d) Hist.reveal(sec, d, false); });   // r19.1: a new line under the keyboard → up just enough
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); el.blur(); return; }
-      if (kind !== 'rich' && e.key === 'Enter') { e.preventDefault(); el.blur(); }
+      if (kind !== 'rich' && e.key === 'Enter' && (!multi || e.ctrlKey || e.metaKey)) { e.preventDefault(); el.blur(); }   // 1.13.4: multi-line = Enter is a new line · Ctrl/⌘+Enter or [เสร็จ] finishes
     });
     return s;
   },
@@ -6292,7 +6303,7 @@ var Hist = {
     var sec = Hist.secs[f] = { f: f, kind: 'line', s: s, editing: false, shown: null, opt: !!opt };
     sec.stat = U.el('span', { cls: 'sst' });
     sec.view = U.el('button', { type: 'button', cls: 'lview', onclick: function () { Hist.edit(f, -1); } });
-    sec.bar = U.el('div', { cls: 'redit', hidden: 'hidden' }, [s.el]);
+    sec.bar = U.el('div', { cls: 'redit', hidden: 'hidden' }, [s.el].concat(Hist.MULTI[f] ? [U.el('button', { type: 'button', cls: 'lnk hdone ldone', text: D.DONE_EDIT, onclick: function () { s.el.blur(); Hist.leave(f); } })] : []));   // 1.13.4: Enter = new line → an explicit [เสร็จ]
     sec.box = U.el('div', { cls: 'fact lsec s-' + f }, [U.el('span', { cls: 'flabel', text: D.SEC[f] }), U.el('div', { cls: 'fval' }, [sec.view, sec.bar, s.note]), sec.stat]);
     sec.box.addEventListener('focusout', function () { setTimeout(function () { if (sec.editing && !sec.box.contains(document.activeElement)) Hist.leave(f); }, 0); });
     return sec.box;
@@ -6323,6 +6334,7 @@ var Hist = {
     Hist.paintOne(sec, true); Hist.paintAdds();
     var el = sec.s.el;
     el.focus({ preventScroll: true });
+    if (sec.kind === 'line' && Hist.MULTI[f]) { Hist.growLine(el); var n = el.value.length; try { el.setSelectionRange(n, n); } catch (x) {} }   // 1.13.4: fit the text · caret at the end
     if (sec.kind !== 'rich') return;
     Hist.count(f);
     var target = el;
@@ -6471,6 +6483,8 @@ var Hist = {
     Keep.arm(body);                                                      // 1.7.3: the keyboard closing must not throw the page to the top
     setTimeout(function () { Hist.pad(false); }, 0);                     // r19.2: after a move to another box (focus) is known
   },
+  /** 1.13.4: a short multi-line field (Baseline · Psychosocial) is exactly as tall as its text — never a hidden overflow. */
+  growLine: function (el) { var sc = el.closest('.dbody'), y = sc ? sc.scrollTop : 0; el.style.height = 'auto'; el.style.height = Math.max(36, el.scrollHeight + 2) + 'px'; if (sc && sc.scrollTop !== y) sc.scrollTop = y; },
   grow: function (el) { var sc = el.closest('.dbody'), y = sc ? sc.scrollTop : 0; el.style.height = 'auto'; el.style.height = Math.max(72, el.scrollHeight + 2) + 'px'; if (sc && sc.scrollTop !== y) sc.scrollTop = y; },
   count: function (f) {
     var sec = Hist.secs[f]; if (!sec || !sec.cnt) return;
