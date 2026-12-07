@@ -1760,17 +1760,6 @@ details.done summary { min-height: 44px; display: flex; align-items: center; fon
 .aform [data-name="until"] button { font-size: 13px; padding: 0 4px; }
 #m-remove { color: var(--danger); }
 #m-remove.dng { color: #fff; }
-.holist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 2px 10px; max-height: 44vh; overflow: auto; }
-.horow { padding: 8px 0; border-top: 1px solid var(--line); }
-.horow:first-child { border-top: 0; }
-.horow .honame { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; min-width: 0; }
-.horow .honame b { font-weight: 650; overflow-wrap: anywhere; }
-.horow .honame small { color: var(--muted); font-size: 12.5px; }
-.horow .rseg button { min-height: 36px; font-size: 13px; padding: 0 4px; }
-.hosum { background: var(--surface2); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; line-height: 1.5; margin-bottom: 12px; }
-.hosum .hoitem { padding: 2px 0 2px 14px; position: relative; overflow-wrap: anywhere; }
-.hosum .hoitem::before { content: '•'; position: absolute; left: 2px; color: var(--muted); }
-.hosum .hoitem:first-child { font-weight: 650; }
 .paircode { margin: 14px auto 6px; text-align: center; font: 800 54px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 10px; color: var(--primary); }
 #scr-join .spinner { margin: 14px auto; }
 /* 1.11.0: the phone's steps (✓ done · ● now · ○ later) */
@@ -2138,6 +2127,114 @@ button.atile:disabled { cursor: default; }
 #printview .pv-one .pv-fbody > :last-child { flex: 1 1 auto; }
 #printview .pv-one .pv-fbody > .pv-prow:last-child { display: flex; flex-direction: column; }
 #printview .pv-one .pv-fbody > .pv-prow:last-child > .pv-frow { flex: 1 1 auto; }
+/* ---------- 1.14.0 (feedback 7/12): ส่งต่อ Chief — the card on ผังเตียง · the 3 steps · the team card on เพิ่มเติม · welcome ---------- */
+.roundbar { margin: 0 0 12px; padding: 14px 14px 10px; border-radius: 14px; background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent); animation: rbin var(--t-slow) var(--ease); }
+@keyframes rbin { from { opacity: 0; transform: translateY(-6px); } }
+.rb-t { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rb-t b { font-size: 16.5px; font-weight: 800; }
+.rb-t span { color: var(--muted); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.rb-s { margin-top: 2px; color: var(--muted); font-size: 14px; }
+.rb-a { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.rb-a .btn { width: auto; flex: 1; min-height: 46px; margin: 0; font-size: 15.5px; }
+.rb-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.rb-list li { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14.5px; }
+.rb-list .rb-tx { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rb-list li:not(.done) .rb-tx { font-weight: 650; }
+.rb-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line2); display: grid; place-items: center; background: var(--surface); }
+.rb-list .done .rb-mark { background: var(--ok); border-color: var(--ok); }
+.hv-ck { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rb-list .lnk { min-height: 40px; padding: 0 4px; font-size: 14px; flex: none; }
+.rb-hide { display: block; margin: 0 0 0 auto; min-height: 36px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* the 3 steps */
+.hv { max-width: 560px; margin: 0 auto; padding-bottom: 8px; }
+.hv-steps { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hv-steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--faint); font-weight: 600; }
+.hv-steps i { display: block; height: 5px; border-radius: 3px; background: var(--line); transition: background var(--t-base) var(--ease); }
+.hv-steps li.done i, .hv-steps li.now i { background: var(--primary); }
+.hv-steps li.done { color: var(--muted); }
+.hv-steps li.now { color: var(--text); font-weight: 800; }
+.hv-page { animation: hvin var(--t-base) var(--ease); }
+@keyframes hvin { from { opacity: 0; transform: translateY(8px); } }
+.hv-q { font-size: 22px; font-weight: 800; letter-spacing: -.01em; margin: 0 0 12px; }
+.hv-card { margin-top: 12px; padding: 14px; }
+.hv-card h3 { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
+.hv-note { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+.hv-card .hv-note:first-of-type { margin: -4px 0 10px; }
+.hv-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.hv-pair .in { margin: 0; }
+@media (max-width: 420px) { .hv-pair { grid-template-columns: 1fr; } }
+.hv-slot + .hv-slot { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hv-slothead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-width: 0; }
+.hv-slothead small { margin-left: auto; color: var(--muted); font-size: 12.5px; text-align: right; overflow-wrap: anywhere; }
+.hv-err { margin-top: 12px; }
+.hv-bar { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 8px; margin: 16px -10px -16px; padding: 12px 10px calc(12px + var(--safe-b)); background: linear-gradient(to top, var(--bg) 78%, transparent); }
+.hv-bar .btn { margin: 0; flex: 1; min-height: 50px; }
+.hv-bar .btn.hv-back { flex: 0 0 34%; }
+.hv-bar .btn.dng { animation: hvarm .3s var(--ease); }
+@keyframes hvarm { from { transform: scale(.96); } }
+/* step 2: big radio rows */
+.hv-opts { display: flex; flex-direction: column; gap: 8px; }
+.hv-opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: var(--r-ctl); background: var(--surface); cursor: pointer; transition: border-color var(--t-fast), background var(--t-fast); }
+.hv-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hv-opt i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line2); display: grid; place-items: center; transition: border-color var(--t-fast); }
+.hv-opt i::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); transform: scale(0); transition: transform var(--t-fast) var(--ease); }
+.hv-opt b { display: block; font-size: 16px; }
+.hv-opt small { display: block; color: var(--muted); font-size: 13px; }
+.hv-opt:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.hv-opt:has(input:checked) i { border-color: var(--primary); }
+.hv-opt:has(input:checked) i::after { transform: scale(1); }
+.hv-opt:has(input:focus-visible) { outline: 3px solid var(--primary); outline-offset: 2px; }
+.hv-card input[type="date"].in { margin: 0; }
+.hv-sumcard { background: var(--surface2); }
+.hv-sum { font-size: 14.5px; line-height: 1.5; }
+.hv-line { position: relative; padding: 3px 0 3px 16px; overflow-wrap: anywhere; }
+.hv-line::before { content: ''; position: absolute; left: 3px; top: .95em; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+.hv-line.first { font-weight: 700; }
+.hv-line.first::before { background: var(--primary); }
+/* step 3 */
+.hv-done { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.hv-done .hv-q { margin: 0; }
+.hv-done .hv-note { margin: 2px 0 0; }
+.hv-badge { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; animation: hvpop .45s var(--ease); }
+.hv-badge .hv-ck { width: 22px; height: 22px; }
+@keyframes hvpop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); } }
+.hv-who { margin-bottom: 10px; flex-wrap: wrap; }
+.hv-msg { margin-top: 0; user-select: text; -webkit-user-select: text; }
+.hv-acts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.hv-acts .btn { margin: 0; min-height: 50px; }
+.hv-acts .btn.ok { background: var(--ok); color: #fff; }
+.hv-fail { margin-top: 12px; }
+
+/* the team card on เพิ่มเติม */
+.thome { padding: 4px 14px 14px; }
+.thome-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 58px; padding: 8px 0; border: 0; background: none; text-align: left; }
+.thome-t { display: flex; flex-direction: column; min-width: 0; }
+.thome-t b { font-size: 17px; font-weight: 800; }
+.thome-t small { color: var(--muted); font-size: 13px; }
+.thome-t small.warn { color: var(--warn-text); background: var(--warn-bg); align-self: flex-start; padding: 1px 8px; border-radius: 999px; margin-top: 2px; font-weight: 650; }
+.thome-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); min-height: 52px; }
+.thome-row .mmain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.thome-row .mmain b { font-weight: 650; overflow-wrap: anywhere; }
+.thome-row .mmain small { color: var(--muted); font-size: 12.5px; }
+.thome-row.free b { color: var(--faint); font-weight: 500; }
+.av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--seg); color: var(--muted); }
+.av.ac { background: var(--primary); color: var(--on-primary); }
+.av.sa { background: var(--teamA); color: var(--teamAfg); }
+.av.sb { background: var(--teamB); color: var(--teamBfg); }
+.av.free { background: transparent; border: 1.5px dashed var(--line2); color: var(--faint); }
+.thome-stu { margin: 0; padding: 8px 0 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+.thome-req { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; margin-top: 8px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: var(--warn-bg); color: var(--warn-text); font-weight: 700; font-size: 14.5px; }
+.thome-acts { display: flex; gap: 8px; margin-top: 12px; }
+.thome-acts .btn { margin: 0; flex: 1; min-height: 48px; font-size: 15.5px; }
+.thome .skel .av, .thome .skel b { background: var(--skel); border-radius: 8px; color: transparent; animation: pulse 1.2s ease-in-out infinite; }
+.thome .skel b { width: 40%; }
+
+/* welcome (someone added lately) */
+.wl { padding: 6px 2px 14px; text-align: center; }
+.wl-t { font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; margin: 6px 0; }
+.wl-s { color: var(--text); font-size: 15px; }
+.wl-tip { margin-top: 12px; color: var(--muted); font-size: 13.5px; }
 </style>
 
 </head>
@@ -2174,6 +2271,7 @@ button.atile:disabled { cursor: default; }
     <header id="hdr" class="top"></header>
     <main id="main" class="content">
       <button id="loadbar" class="loadbar" type="button" hidden>โหลดไม่สำเร็จ แตะเพื่อลองใหม่</button>
+      <aside id="roundbar" class="roundbar" aria-label="ส่งต่อ Chief" hidden></aside>
       <section id="tab-map" role="tabpanel"></section>
       <section id="tab-tasks" role="tabpanel" hidden></section>
       <section id="tab-plan" role="tabpanel" hidden></section>
@@ -2211,7 +2309,7 @@ button.atile:disabled { cursor: default; }
   var q = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('=');
     try { q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* bad escape */ } });
   var exec = String(window.MEDJAD_EXEC || '');
-  return { app_version: "1.13.4", pages: true,
+  return { app_version: "1.14.0", pages: true,
     exec_url: /^https:\/\/script\.google\.com\/[^\s"'<>]+\/exec$/.test(exec) || /^http:\/\/127\.0\.0\.1:\d+\//.test(exec) ? exec : '',
     public_url: location.origin + location.pathname,
     k: /^[0-9a-f]{64}$/.test(q.k || '') ? q.k : '', join: /^[0-9a-f]{12}$/.test(q.j || '') ? q.j : '',
@@ -2673,7 +2771,7 @@ var App = {
   switchWard: function (id) {
     if (id === App.state.wardId) return;
     App.pickWard(id); App.state.tab = 'map'; BedMap.st.moving = ''; BedMap.st.picking = false; BedMap.favFrozen = null; Detail.close(true); App.render(); App.load(false);
-    if (window.RoundNotice) RoundNotice.check();
+    if (window.Notices) Notices.check();
   },
 
   ward: function () {
@@ -2708,7 +2806,7 @@ var App = {
     if (!App.state.openMs && window.performance) App.state.openMs = Math.round(performance.now());
     App.render();
     if (!App.state.snap) App.load(false);
-    if (window.RoundNotice) RoundNotice.check();                       // 1.13.0: the round / my access ends soon (once a day)
+    if (window.Notices) Notices.check();                       // 1.13.0: the round / my access ends soon (once a day)
   },
 
   /** Load the ward snapshot. manual = ⟳ button (10 s lock); force = ignore the lock (error bar). */
@@ -2834,6 +2932,7 @@ var App = {
     U.$('loadbar').hidden = !st.loadErr;
     var n = st.snap ? Tasks.openCount(st.snap) : 0, c = U.$('tab-cnt');
     c.textContent = n; c.hidden = !n;
+    if (window.RoundBar) RoundBar.paint();                              // 1.14.0: ส่งต่อ Chief card on ผังเตียง
     var p = App.pending(), mc = U.$('more-cnt');                        // 1.6.0: requests waiting for me
     mc.textContent = p; mc.hidden = !p;
   },
@@ -4195,7 +4294,7 @@ var BedMap = {
       var tops = {}, rows = 0;
       Object.keys(BedMap.slots).forEach(function (k) { var t = BedMap.slots[k].offsetTop; if (!tops[t]) { tops[t] = 1; rows++; } });
       var slotH = 80 * cur, fixed = g.offsetHeight - rows * (slotH + gap * cur);
-      var avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4;
+      var rb = U.$('roundbar'), avail = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4 - (rb && !rb.hidden ? rb.offsetHeight + 10 : 0);   // 1.14.0: the ส่งต่อ Chief card takes room
       var fit = function (h) { return rows ? (avail - fixed * 1.02) / (rows * (h + gap)) : 9; };
       var fH = fit(80), sMax = Math.min(BedMap.S_MAX, colW / BedMap.PH_BASE);
       s = fH >= 1 ? Math.max(1, Math.min(sMax, fH)) : (fH >= BedMap.S_MIN_FIT ? fH : 1);
@@ -7894,7 +7993,9 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !U
      taken in my wards) and theme อัตโนมัติ/สว่าง/มืด (changes at once, saved to the account for every device).
      v1.2 (spec 03 §16 D47): กู้คืน is optimistic — the phone picks the bed with the server's rule (old bed if free, else
      the bed you pick, else "เตียงเต็ม"), the row leaves the list and the patient is in the bed at once; a refusal puts the
-     row back and says why (bed taken meanwhile → the bed picker again). -->
+     row back and says why (bed taken meanwhile → the bed picker again).
+     1.14.0 (ส่งต่อ Chief ให้หาเจอ): the tab opens with the team card (members · round · ส่งต่อ Chief · เชิญ QR), then คลัง · consult · Log, then
+     ward settings; "ตั้งค่าของฉัน" and the account (rarely used) moved to the bottom. More.sub 'handover' = Handover (handover.html). -->
 <script>
 STR.MORE = {
   TITLE: 'เพิ่มเติม', DEMO: 'วอร์ดนี้เป็นข้อมูลทดลอง (demo) — ชื่อและ HN ทั้งหมดเป็นข้อมูลสมมติ',
@@ -7948,6 +8049,7 @@ var More = {
   header: function (h) {
     var w = App.ward(), M = STR.MORE;
     h.textContent = '';
+    if (More.sub === 'handover') return Handover.header(h);              // 1.14.0: its own back button (step back)
     if (More.sub) {
       var title = More.sub === 'archive' ? STR.ARCH.TITLE : More.sub === 'team' ? STR.TEAM.TITLE : More.sub === 'admin' ? STR.ADMIN.TITLE
         : More.sub === 'services' ? STR.SVCV.TITLE : STR.LOGV.TITLE;
@@ -7971,6 +8073,7 @@ var More = {
     if (sub === 'archive') ArchiveView.load();
     if (sub === 'log') LogView.load();
     if (sub === 'team') TeamView.load();
+    if (sub === 'handover') TeamView.ensureLoaded();
     if (sub === 'admin') AdminView.load();
     U.$('tab-more').textContent = '';
     App.render(); U.scrollTop(0);
@@ -7981,29 +8084,26 @@ var More = {
     if (More.sub === 'archive' && role !== 'viewer') return ArchiveView.render(sec);
     if (More.sub === 'log' && role === 'owner') return LogView.render(sec);
     if (More.sub === 'team' && role !== 'viewer') return TeamView.render(sec);                        // 1.6.0
+    if (More.sub === 'handover' && role === 'owner') return Handover.render(sec);                     // 1.14.0
     if (More.sub === 'admin' && App.state.boot && App.state.boot.is_system_admin) return AdminView.render(sec);
     if (More.sub === 'services' && role === 'owner') return ServicesView.render(sec);                 // 1.8.1 (27 §2.6)
     More.sub = '';
     More.prefetch(role);
     var R = STR.MORE, snap = App.state.snap;
     sec.textContent = '';
-    sec.appendChild(More.settings());
-    Auth.renderAccount(sec);
-    if (role !== 'viewer' && snap) sec.appendChild(More.paper(snap));   // v1.5 M27: ward info on paper (owner + editor)
-    if (role === 'owner' && snap) sec.appendChild(More.wardSet(snap));   // v1.4 #54: when is a day "เยอะ"
     var bt = App.state.boot || {};
-    if (role !== 'viewer' || bt.is_system_admin) {                    // 1.6.0: ทีม (Chief/R1) · วอร์ดทั้งหมด (admin)
-      var acc = U.el('div', { cls: 'card links' });
-      if (role !== 'viewer') acc.appendChild(More.link(STR.TEAM.TITLE, snap && snap.pending ? U.fill(STR.TEAM.HINT_N, { n: snap.pending }) : STR.TEAM.HINT, 'team'));
-      if (bt.is_system_admin) acc.appendChild(More.link(STR.ADMIN.TITLE, snap && snap.admin_pending ? U.fill(STR.ADMIN.HINT_N, { n: snap.admin_pending }) : STR.ADMIN.HINT, 'admin'));
-      sec.appendChild(acc);
-    }
-    if (role !== 'viewer') {
+    if (role !== 'viewer') sec.appendChild(TeamView.homeCard());       // 1.14.0: the team first — it is what a Chief comes here for
+    if (role !== 'viewer') {                                           // …then what is used most: patients · consult units · Log
       var links = U.el('div', { cls: 'card links' }, [More.link(R.ARCHIVE, R.ARCHIVE_HINT, 'archive')]);
-      if (role === 'owner') links.appendChild(More.link(R.LOG, R.LOG_HINT, 'log'));
       if (role === 'owner' && snap) links.appendChild(More.link(STR.SVCV.TITLE, U.fill(STR.SVCV.HINT, { n: Svc.list(snap).length, h: Svc.hidden(snap).length }), 'services'));   // 1.8.1
+      if (role === 'owner') links.appendChild(More.link(R.LOG, R.LOG_HINT, 'log'));
       sec.appendChild(links);
     }
+    if (bt.is_system_admin) sec.appendChild(U.el('div', { cls: 'card links' }, [More.link(STR.ADMIN.TITLE, snap && snap.admin_pending ? U.fill(STR.ADMIN.HINT_N, { n: snap.admin_pending }) : STR.ADMIN.HINT, 'admin')]));
+    if (role !== 'viewer' && snap) sec.appendChild(More.paper(snap));   // v1.5 M27: ward info on paper (owner + editor)
+    if (role === 'owner' && snap) sec.appendChild(More.wardSet(snap));   // v1.4 #54: when is a day "เยอะ"
+    sec.appendChild(More.settings());                                  // 1.14.0: my own settings and account are used rarely → below
+    Auth.renderAccount(sec);
     if (role === 'owner' && snap && snap.daily) {
       var d = snap.daily;
       sec.appendChild(U.el('p', { cls: 'note daily', text: d.at ? U.fill(R.DAILY, { at: More.when(d.at), result: d.result }) : R.DAILY_NONE }));
@@ -8018,7 +8118,7 @@ var More = {
     sec.appendChild(U.el('p', { cls: 'foot', text: R.COPYRIGHT }));
   },
 
-  /** 1.7.0: on the เพิ่มเติม menu, fetch ทีม and คลัง quietly — the tap that follows shows them at once (then refreshes). */
+  /** 1.7.0: on the เพิ่มเติม menu, fetch คลัง quietly — the tap that follows shows it at once (then refreshes). 1.14.0: the team card loads ทีม itself. */
   prefetch: function (role) {
     if (role === 'viewer' || !App.state.snap) return;
     var key = App.state.wardId, now = Date.now();
@@ -8026,7 +8126,6 @@ var More = {
     More.pre = { k: key, t: now };
     setTimeout(function () {
       if (More.sub || App.state.wardId !== key) return;
-      if (TeamView.ward !== key || !TeamView.data) TeamView.load();
       if (ArchiveView.ward !== key || !ArchiveView.rows) ArchiveView.load();
     }, 400);
   },
@@ -9312,7 +9411,9 @@ var QR = (function () {
      1.13.0 (เปลี่ยนรอบให้ลื่น): Invite = ข้อความเชิญพร้อมลิงก์แอป หลังเพิ่ม / แทนที่ / ส่งต่อ (ระบบไม่ส่งอีเมลเอง) · การ์ด "ลิงก์เข้าแอป" ·
      ทุกแถวมีปุ่ม "จัดการ" (สิทธิ์ · ใช้ได้ถึง · ส่งข้อความเชิญ · เอาออก = op set/remove) · ป้าย "ยังไม่เคยเข้าแอป" / "หมดใน n วัน" ·
      แทนที่ R1 แบบทับซ้อน (คนเดิมแก้ได้ต่อ 3 วัน) · ส่งต่อ Chief เลือกรายคน (รอบใหม่ / +7 วัน / จบรอบเดิม · ตัวเองด้วย) + สรุปก่อนยืนยัน ·
-     RoundNotice = แจ้งครั้งเดียวต่อวันเมื่อรอบ (Chief ≤ 7 วัน) หรือสิทธิ์ของตัวเอง (≤ 3 วัน) ใกล้หมด. -->
+     RoundNotice = แจ้งครั้งเดียวต่อวันเมื่อสิทธิ์ของตัวเอง (≤ 3 วัน) ใกล้หมด.
+     1.14.0 (ส่งต่อ Chief ให้หาเจอ): ส่งต่อ Chief = หน้า 3 ขั้นใน handover.html (แทนแผ่นเดิม) · การ์ด "ทีม" บนสุดของ เพิ่มเติม (homeCard) ·
+     การ์ดเตือนบนผังเตียงเมื่อใกล้จบรอบ (RoundBar) · การ์ดต้อนรับคนที่เพิ่งถูกเพิ่ม (Notices). -->
 <script>
 STR.TEAM = {
   TITLE: 'ทีม', HINT: 'สมาชิก · QR เชิญ · คำขอ', HINT_N: 'มีคำขอรอ {n}', LOADING: 'กำลังโหลดทีม…', FAIL: 'โหลดทีมไม่สำเร็จ แตะเพื่อลองใหม่',
@@ -9333,7 +9434,6 @@ STR.TEAM = {
   REMOVE_Q: 'แตะอีกครั้งเพื่อเอาออก', DONE: 'บันทึกแล้ว',
   REP_TITLE: 'R1 สาย {t}', REP_WHO: 'คนใหม่', REP_NEW: 'คนใหม่ (อีเมล)', REP_OLD: 'คนเดิม ({n})', OLD_VIEW: 'เป็น นศพ.', OLD_OUT: 'ออกจากทีม',
   TERM_TITLE: 'วันจบรอบ', TERM_PICK: 'วันสุดท้ายของรอบ (พรุ่งนี้ – อีก 62 วัน)',
-  HO_TITLE: 'ส่งต่อ Chief', HO_NOTE: 'Chief คนใหม่ใช้ได้ทันที · เลือกว่าทีมเดิมแต่ละคน (รวมถึงคุณ) จะใช้ได้ถึงเมื่อไร · QR เดิมใช้ไม่ได้', HO_END: 'วันจบรอบใหม่',
   WARN: 'จบรอบใน {n} วัน — ส่งต่อ Chief หรือเลื่อนวัน',
   // 1.13.0
   APP_LINK: 'ลิงก์เข้าแอป (Chief / R1 ที่เพิ่มด้วยอีเมลแล้ว)', APP_LINK_NOTE: 'เปิดลิงก์นี้แล้วล็อกอินด้วยอีเมลที่ Chief เพิ่มไว้ · อย่าก๊อปลิงก์จากแถบที่อยู่ของ Safari (อาจมีกุญแจเครื่องของคุณติดไป)',
@@ -9346,11 +9446,9 @@ STR.TEAM = {
   IV_HI: '{nick} — เพิ่มคุณเข้า MedJad วอร์ด {w} แล้ว ({r})', IV_1: '1) เปิด {url}', IV_2: '2) ล็อกอินด้วยอีเมล {e}', IV_3: '3) ใส่รหัส 6 หลักที่ส่งไปทางอีเมล แล้วเพิ่มลงหน้าจอโฮม',
   IV_END: 'ใช้ได้ถึง {d}', IV_HINT: 'ที่ Chief เพิ่มไว้ ({h})',
   REP_OVER: 'แก้ได้ต่อถึง {d}', REP_OVER_NOTE: '"แก้ได้ต่อ" = คนเดิมยังแก้ได้ถึงวันนั้น (ไว้ส่งเวรกัน) แล้วหมดสิทธิ์เอง',
-  HO_TEAM: 'ทีมเดิมหลังส่งต่อ', HO_NEW: 'รอบใหม่', HO_STAY: 'ถึง {d}', HO_OLD: 'จบรอบเดิม', HO_ME: '(คุณ)',
-  HO_SUM: 'หลังกดส่งต่อ', HO_S_CHIEF: '{n} เป็น Chief ทันที · รอบใหม่จบ {d}', HO_S_NEW: 'ตามรอบใหม่: {list}', HO_S_STAY: 'ใช้ได้ถึง {d}: {list}',
-  HO_S_OLD: 'หมดสิทธิ์หลัง {d}: {list}', HO_S_QR: 'QR เดิมใช้ไม่ได้ (สร้างใหม่ได้ที่ "เชิญเข้าทีม")', HO_NEW_CHIEF: 'Chief ใหม่', HO_NEED: 'ใส่อีเมลและชื่อเล่นของ Chief ใหม่ก่อน',
-  HO_GO: 'ส่งต่อ Chief', HO_Q: 'ตรวจสรุปแล้ว? แตะอีกครั้งเพื่อยืนยัน',
-  RN_ROUND: 'อีก {n} วันจบรอบ ({d}) — แตะเพื่อส่งต่อ Chief หรือเลื่อนวัน', RN_ROUND0: 'วันนี้วันสุดท้ายของรอบ — แตะเพื่อส่งต่อ Chief หรือเลื่อนวัน',
+  // 1.14.0: the handover moved to handover.html (STR.HAND); the team on the เพิ่มเติม tab
+  HOME_ROUND: 'จบรอบ {d} · อีก {n} วัน', HOME_NONE: 'ยังไม่ตั้งวันจบรอบ', HOME_STU: 'นศพ. {n} คน', HOME_REQ: 'คำขอเข้าทีม {n} รอรับ', HOME_QR: 'เชิญ · QR', HOME_FREE: 'ว่าง',
+  HOME_R1: 'R1 สาย {t}', HOME_R1_FREE: 'R1',
   RN_ME: 'สิทธิ์ของคุณในวอร์ด {w} ใช้ได้ถึง {d} — ถ้ายังต้องใช้ บอก Chief ให้ต่อ'
 };
 STR.ADMIN = {
@@ -9397,17 +9495,28 @@ var Acct = {
 
 /* ======================= ทีม (Chief / R1) ======================= */
 var TeamView = {
-  data: null, err: false, ward: '', arm: '',
+  data: null, err: false, ward: '', arm: '', loading: false,
 
   load: function () {
     var T = TeamView, ward = App.state.wardId;
     if (T.ward !== ward) { T.data = null; T.ward = ward; }
-    T.err = false; T.watch();
+    T.err = false; T.loading = true; T.watch();
     Api.call('api_team', [Token.get(), ward], { retries: 1 }).then(function (res) {
+      T.loading = false;
       if (ward !== App.state.wardId) return;
-      if (res.ok) T.data = res.data; else { T.err = true; if (res.code === 'FORBIDDEN') { More.sub = ''; Toast.show(Api.msg(res), 'err'); } }
+      if (res.ok) { T.data = res.data; T.syncRound(); } else { T.err = true; if (res.code === 'FORBIDDEN') { More.sub = ''; Toast.show(Api.msg(res), 'err'); } }
       if (App.state.tab === 'more') App.render();
+      RoundBar.paint();                                                // the status card on ผังเตียง reads who has opened the app
     });
+  },
+
+  /** The team of this ward, once (the เพิ่มเติม tab and the handover read it). */
+  ensureLoaded: function () { var T = TeamView; if (!T.loading && !(T.data && T.ward === App.state.wardId)) T.load(); },
+
+  /** 1.14.0: the round's end lives in the boot's ward list too (the ผังเตียง card reads it) → keep it level with the team. */
+  syncRound: function () {
+    var w = App.ward(), T = TeamView;
+    if (w && T.data && T.ward === w.ward_id) w.term_end = T.data.ward.term_end || '';
   },
 
   /** 1.7.0: ops whose result is known before the server answers (shown at once). */
@@ -9418,12 +9527,11 @@ var TeamView = {
 
   op: function (op, input, btn, then) {
     var T = TeamView, ward = App.state.wardId, g = T.guess[op], inQr = Sheet.kind === 'qr';
-    var settle = function () { T.arm = ''; if (Sheet.isOpen() && !inQr) Sheet.close(); T.badge(); App.render(); T.paintQr(); };
+    var settle = function () { T.arm = ''; if (Sheet.isOpen() && !inQr) Sheet.close(); T.syncRound(); T.badge(); App.render(); T.paintQr(); };
     if (g && T.data) { g(T.data, input); btn = null; settle(); }
     return Acct.call('api_teamDo', [Token.get(), ward, U.reqId(), op, input], btn, function (d) {
       if (ward !== App.state.wardId) return;
       T.data = d.team; settle(); App.note(STR.TEAM.DONE);
-      if (op === 'handover') App.load(false, true);                    // my own role changes
       if (then) then(d);
     }, { onFail: function () { if (g) T.load(); } });
   },
@@ -9546,6 +9654,46 @@ var TeamView = {
     sec.appendChild(T.inviteCard(d));
   },
 
+  /** 1.14.0: the team on the เพิ่มเติม tab itself — who is in, when the round ends, and the two things a Chief does with it:
+      ส่งต่อ Chief (filled when ≤ 7 days to the end of the round) · เชิญ · QR. Tap the head = the whole team page. */
+  homeCard: function () {
+    var S = STR.TEAM, T = TeamView, d = T.data, own = T.owner(), w = App.ward(), card = U.el('div', { cls: 'card thome', id: 't-home' });
+    var av = function (cls, text) { return U.el('span', { cls: 'av ' + cls, 'aria-hidden': 'true', text: text }); };
+    var row = function (a, name, sub, badges, free) {
+      return U.el('div', { cls: 'thome-row' + (free ? ' free' : '') }, [a, U.el('div', { cls: 'mmain' }, [U.el('b', {}, [name].concat(badges || [])), sub ? U.el('small', { text: sub }) : null])]);
+    };
+    if (!d) {                                                         // first paint: the same shape, grey
+      T.ensureLoaded();
+      card.appendChild(U.el('div', { cls: 'thome-head skel' }, [U.el('span', { cls: 'thome-t' }, [U.el('b', { text: S.TITLE + ' ' + (w ? w.ward_name : '') })])]));
+      for (var i = 0; i < 2; i++) card.appendChild(U.el('div', { cls: 'thome-row skel', 'aria-hidden': 'true' }, [U.el('span', { cls: 'av' }), U.el('div', { cls: 'mmain' }, [U.el('b', { text: ' ' })])]));
+      return card;
+    }
+    var end = d.ward.term_end, left = end ? Acct.daysLeft(end) : null, soon = left != null && left <= 7;
+    card.appendChild(U.el('button', { type: 'button', cls: 'thome-head', id: 't-open', onclick: function () { More.go('team'); } }, [
+      U.el('span', { cls: 'thome-t' }, [U.el('b', { text: S.TITLE + ' ' + d.ward.ward_name }),
+        U.el('small', { cls: soon ? 'warn' : '', text: end ? U.fill(S.HOME_ROUND, { d: HandoverX.day(end), n: Math.max(0, left) }) : S.HOME_NONE })]),
+      U.el('span', { cls: 'chev', 'aria-hidden': 'true', text: '›' })]));
+    d.members.filter(function (m) { return m.role === 'owner'; }).forEach(function (m) {
+      card.appendChild(row(av('ac', 'C'), m.nick + (m.me ? ' ' + S.ME : ''), S.CHIEFS, T.badges(m)));
+    });
+    d.ward.teams.forEach(function (t) {
+      var m = d.members.filter(function (x) { return x.role === 'editor' && x.team === t; })[0];
+      if (m) card.appendChild(row(av('s' + t.toLowerCase(), t), m.nick + (m.me ? ' ' + S.ME : ''), U.fill(S.HOME_R1, { t: t }), T.badges(m)));
+      else if (own) card.appendChild(row(av('free s' + t.toLowerCase(), t), S.HOME_FREE, U.fill(S.HOME_R1, { t: t }), null, true));
+    });
+    d.members.filter(function (x) { return x.role === 'editor' && d.ward.teams.indexOf(x.team) < 0; }).forEach(function (m) {
+      card.appendChild(row(av('ac', 'R'), m.nick + (m.me ? ' ' + S.ME : ''), S.HOME_R1_FREE, T.badges(m)));
+    });
+    var stu = d.members.filter(function (m) { return m.role === 'viewer'; }).length, req = T.waiting(d).length;
+    if (stu) card.appendChild(U.el('p', { cls: 'thome-stu', text: U.fill(S.HOME_STU, { n: stu }) }));
+    if (req) card.appendChild(U.el('button', { type: 'button', cls: 'thome-req', id: 't-req', onclick: function () { More.go('team'); } }, [U.el('span', { text: U.fill(S.HOME_REQ, { n: req }) }), U.el('span', { cls: 'chev', 'aria-hidden': 'true', text: '›' })]));
+    var acts = U.el('div', { cls: 'thome-acts' });
+    if (own) acts.appendChild(U.el('button', { type: 'button', cls: 'btn' + (soon ? '' : ' sec'), id: 't-home-hand', text: S.HANDOVER, onclick: Handover.open }));
+    if (d.invite || own) acts.appendChild(U.el('button', { type: 'button', cls: 'btn sec', id: 't-home-qr', text: S.HOME_QR, onclick: function (e) { T.openQr(e.currentTarget); } }));
+    if (acts.children.length) card.appendChild(acts);
+    return card;
+  },
+
   termCard: function (d) {
     var S = STR.TEAM, T = TeamView, end = d.ward.term_end, left = Acct.daysLeft(end);
     var card = U.el('div', { cls: 'card rcard' }, [U.el('h2', { text: S.TERM }),
@@ -9554,7 +9702,7 @@ var TeamView = {
     if (left != null && left <= 3) card.appendChild(U.el('div', { cls: 'msg warn', text: U.fill(S.WARN, { n: Math.max(0, left) }) }));
     if (T.owner()) card.appendChild(U.el('div', { cls: 'two' }, [
       U.el('button', { type: 'button', cls: 'btn sec sm', id: 't-term', text: S.TERM_SET, onclick: T.termSheet }),
-      U.el('button', { type: 'button', cls: 'btn sm', id: 't-handover', text: S.HANDOVER, onclick: T.handSheet })]));
+      U.el('button', { type: 'button', cls: 'btn sm', id: 't-handover', text: S.HANDOVER, onclick: Handover.open })]));
     card.appendChild(U.el('p', { cls: 'note', text: S.TERM_NOTE }));
     return card;
   },
@@ -9680,9 +9828,15 @@ var TeamView = {
     if (url) card.appendChild(U.el('div', { cls: 'ivlink' }, [U.el('p', { cls: 'label', text: S.APP_LINK }), U.el('div', { cls: 'qrlink', id: 't-applink', text: url }),
       U.el('button', { type: 'button', cls: 'btn sec', id: 't-copyapp', text: S.COPY, onclick: function () { T.copy(url); } }), U.el('p', { cls: 'note', text: S.APP_LINK_NOTE })]));
     card.appendChild(U.el('p', { cls: 'label', text: S.QR_FOR }));
-    if (inv) card.appendChild(U.el('button', { type: 'button', cls: 'btn', id: 't-qr', text: S.SHOW_QR, onclick: T.qrSheet }));
-    else if (T.owner()) card.appendChild(U.el('button', { type: 'button', cls: 'btn', id: 't-qr', text: S.MAKE_QR, onclick: function (e) { T.op('invite', {}, e.currentTarget, T.qrSheet); } }));
+    if (inv || T.owner()) card.appendChild(U.el('button', { type: 'button', cls: 'btn', id: 't-qr', text: inv ? S.SHOW_QR : S.MAKE_QR, onclick: function (e) { T.openQr(e.currentTarget); } }));
     return card;
+  },
+
+  /** The ward's QR: shown when there is one, made first (Chief) when not. */
+  openQr: function (btn) {
+    var T = TeamView;
+    if (T.data && T.data.invite) return T.qrSheet();
+    if (T.owner()) T.op('invite', {}, btn, T.qrSheet);
   },
 
   link: function () { return App.link('?j=' + TeamView.data.invite.code); },   // 1.9.0
@@ -9808,56 +9962,6 @@ var TeamView = {
     var S = STR.TEAM, T = TeamView, inp = Form.input('term_end', { type: 'date', min: Acct.plus(1), max: Acct.plus(Acct.MAX_DAYS) });
     inp.value = T.data.ward.term_end || Acct.plus(30);
     T.form(S.TERM_TITLE, [Form.field(S.TERM_PICK, inp)], 'term', function (f) { return { term_end: T.val(f, 'term_end') }; }, 'teamterm');
-  },
-
-  /** 1.13.0: every member (the chief too) picks a fate — รอบใหม่ (keep) · ถึง old end + 7 (stay) · จบรอบเดิม — with a live summary;
-      the button asks twice (nothing can be taken back). */
-  handSheet: function () {
-    var S = STR.TEAM, T = TeamView, d = T.data, today = Dc.today();
-    var oldEnd = d.ward.term_end && d.ward.term_end >= today ? d.ward.term_end : today, stayD = Acct.clamp(Acct.add(oldEnd, 7));
-    var end = Form.input('term_end', { type: 'date', min: Acct.plus(1), max: Acct.plus(Acct.MAX_DAYS) });
-    end.value = Acct.plus(30);
-    var em = Form.input('email', { type: 'email', inputmode: 'email', autocapitalize: 'off' }), nk = Form.input('nick', { maxlength: '20' });
-    var sum = U.el('div', { cls: 'hosum', id: 'ho-sum', 'aria-live': 'polite' }), list = U.el('div', { cls: 'holist' }), armed = false, f = null;
-    var fate = function (m) { var x = f && f.querySelector('input[name="fate-' + m.user_id + '"]'); return x ? x.value : ''; };
-    /** the day each person's access really ends after the handover (what Team.gs handover does): '' = with the new round */
-    var endOf = function (m, k) {
-      if (k === 'new') return m.until || '';
-      if (k === 'stay') return stayD;
-      return m.until && m.until < oldEnd ? m.until : oldEnd;
-    };
-    var paint = function () {
-      var by = {}, nick = nk.value.trim() || S.HO_NEW_CHIEF;
-      d.members.forEach(function (m) { var k = fate(m); if (!k) return; var e = endOf(m, k); (by[e] = by[e] || []).push(m.me ? m.nick + ' ' + S.HO_ME : m.nick); });
-      sum.textContent = '';
-      var lines = [U.fill(S.HO_S_CHIEF, { n: nick, d: end.value ? Acct.day(end.value) : '—' })];
-      if (by['']) lines.push(U.fill(S.HO_S_NEW, { list: by[''].join(', ') }));
-      Object.keys(by).filter(Boolean).sort().forEach(function (e) {
-        lines.push(U.fill(e === oldEnd ? S.HO_S_OLD : S.HO_S_STAY, { d: Acct.day(e), list: by[e].join(', ') }));
-      });
-      lines.concat([S.HO_S_QR]).forEach(function (t) { sum.appendChild(U.el('div', { cls: 'hoitem', text: t })); });
-    };
-    d.members.forEach(function (m) {
-      var def = m.me ? 'stay' : m.role === 'editor' && m.team && !m.until ? 'new' : 'old';   // R1 in a slot goes on · the rest end with the old round
-      list.appendChild(U.el('div', { cls: 'horow', 'data-uid': m.user_id }, [
-        U.el('div', { cls: 'honame' }, [U.el('b', { text: m.nick + (m.me ? ' ' + S.HO_ME : '') }), U.el('small', { text: Auth.roleText({}, m.role) + (m.role === 'editor' && m.team ? ' สาย ' + m.team : '') })]),
-        Form.toggles('fate-' + m.user_id, [['new', S.HO_NEW], ['stay', U.fill(S.HO_STAY, { d: Acct.day(stayD) })], ['old', S.HO_OLD]], def, paint)]));
-    });
-    [em, nk, end].forEach(function (x) { x.addEventListener('input', paint); x.addEventListener('change', paint); });
-    f = T.form(S.HO_TITLE, [U.el('p', { cls: 'note', text: S.HO_NOTE }), Form.field(S.EMAIL, em), Form.field(S.NICK, nk), Form.field(S.HO_END, end),
-      U.el('p', { cls: 'label', text: S.HO_TEAM }), list, U.el('p', { cls: 'label', text: S.HO_SUM }), sum], 'handover', function (form, btn) {
-      if (!em.value.trim() || !nk.value.trim()) { Toast.show(S.HO_NEED, 'err'); return null; }
-      if (!armed) {
-        armed = true; btn.textContent = S.HO_Q; btn.classList.add('dng'); paint(); sum.scrollIntoView({ block: 'nearest' });
-        setTimeout(function () { armed = false; btn.classList.remove('dng'); btn.textContent = S.HO_GO; }, 6000);
-        return null;
-      }
-      var keep = [], stay = {};
-      d.members.forEach(function (m) { var k = fate(m); if (k === 'new') keep.push(m.user_id); else if (k === 'stay') stay[m.user_id] = stayD; });
-      return { email: em.value.trim(), nick: nk.value.trim(), term_end: end.value, keep: keep, stay: stay };
-    }, 'teamho', function (dd, i) { Invite.sheet({ nick: i.nick, role: 'owner', email: i.email, end: i.term_end }); });
-    f.querySelector('button[type="submit"]').textContent = S.HO_GO;
-    paint();
   }
 };
 
@@ -9883,22 +9987,18 @@ var Invite = {
   }
 };
 
-/* ======================= RoundNotice (1.13.0): once a day per ward — the round (Chief, ≤ 7 days) or my own access (≤ 3 days) ends soon ======================= */
+/* ======================= RoundNotice (1.13.0): once a day per ward — my own access ends within 3 days (1.14.0: the Chief's reminder for the round is the card on ผังเตียง, handover.html) ======================= */
 var RoundNotice = {
   check: function () {
     var w = App.ward(), S = STR.TEAM, today = Dc.today();
     if (!w || w.via === 'admin') return;
     var seen = Store.get('roundNote') || {}, key = w.ward_id + ':' + today;
     if (seen[key]) return;
-    var mine = w.end ? Acct.daysLeft(w.end) : null, round = w.term_end ? Acct.daysLeft(w.term_end) : null, msg = '', tap = null;
+    var mine = w.end ? Acct.daysLeft(w.end) : null, msg = '';
     if (mine != null && mine >= 0 && mine <= 3 && (w.role !== 'owner' || w.end !== w.term_end)) msg = U.fill(S.RN_ME, { w: w.ward_name, d: Acct.day(w.end) });
-    else if (w.role === 'owner' && round != null && round >= 0 && round <= 7) {
-      msg = round === 0 ? S.RN_ROUND0 : U.fill(S.RN_ROUND, { n: round, d: Acct.day(w.term_end) });
-      tap = function () { App.setTab('more'); More.go('team'); };
-    }
     if (!msg) return;
     var keep = {}; keep[key] = 1; Store.set('roundNote', keep);       // only today's mark is kept
-    setTimeout(function () { if (App.ward() === w) Toast.show(msg, '', tap || function () { /* tap = close */ }); }, 2500);
+    setTimeout(function () { if (App.ward() === w) Toast.show(msg, '', function () { /* tap = close */ }); }, 2500);
   }
 };
 
@@ -10001,6 +10101,406 @@ var BindEmail = {
       });
     });
     Sheet.open(B.TITLE, [U.el('p', { cls: 'note', text: B.NOTE }), Form.field(STR.TEAM.EMAIL, em), send, step2, ok], { kind: 'bind', closeText: STR.TEAM.CANCEL, focus: 'input' });
+  }
+};
+</script>
+
+  <!-- handover.html — 1.14.0 (feedback 7/12 "เพื่อนไม่รู้ว่าส่งต่อ Chief ยังไง"): the handover is something the app OFFERS, not something to dig for.
+     Handover   เพิ่มเติม → (More.sub 'handover') · 3 steps: ใครรับต่อ → ตั้งเวลา → ส่งเชิญ. One place, one plan (Handover.plan) that both the
+                summary and the commit read, so what the Chief reads is exactly what is sent. Server ops are the ones of 1.13.0 (Team.gs:
+                handover, then replace for each new R1) — nothing new on the server.
+     RoundBar   one card on the ผังเตียง tab (Chief only): ≤ 7 days to the end of the round → "ส่งต่อ Chief"; after a handover → a short
+                checklist (who has opened the app yet) until everybody has, or 14 days.
+     Notices    what shows by itself after sign-in / ward switch: the welcome card (someone added lately) and the "my access ends soon" toast.
+     Needs: TeamView · Acct · Invite (team.html), Sheet · Form (sheets.html), Detail.copy, Store, Toast, App, More. -->
+<script>
+STR.HAND = {
+  TITLE: 'ส่งต่อ Chief', STEPS: ['ใครรับต่อ', 'ตั้งเวลา', 'ส่งเชิญ'], BACK: '‹ ย้อนกลับ', BACK_TEAM: '‹ ทีม', LOADING: 'กำลังโหลดทีม…', FAIL: 'โหลดทีมไม่สำเร็จ แตะเพื่อลองใหม่',
+  // step 1
+  Q1: 'ใครจะรับต่อ?', CHIEF_L: 'Chief ใหม่', EMAIL: 'อีเมล', NICK: 'ชื่อเล่น', R1_L: 'R1 ที่มารับสาย', R1_NOTE: 'ไม่ใส่ = R1 คนเดิมอยู่ต่อในรอบใหม่',
+  R1_NOW: 'ตอนนี้: {n}', R1_EMPTY: 'ตอนนี้ว่างอยู่', SLOT: 'สาย {t}', NEXT: 'ต่อไป',
+  E_EMAIL: 'ใส่อีเมลของ {w} ให้ถูกต้อง', E_NICK: 'ใส่ชื่อเล่นของ {w} (1–20 ตัวอักษร ไม่มี < >)', E_HALF: 'R1 สาย {t}: ใส่ให้ครบทั้งอีเมลและชื่อเล่น หรือเว้นว่างไว้',
+  E_SAME: 'มีอีเมลซ้ำกันในฟอร์ม', E_NICKSAME: 'มีชื่อเล่นซ้ำกันในฟอร์ม', W_CHIEF: 'Chief ใหม่', W_R1: 'R1 สาย {t}',
+  // step 2
+  Q2: 'ตั้งเวลา', STAY_Q: '{who} แก้ได้ต่อกี่วัน?', ME: 'คุณ', AND: 'และ', D3: '3 วัน', D7: '7 วัน', D0: 'จบพร้อมรอบ',
+  D3_SUB: 'ถึง {d} · ไว้ส่งเวร', D7_SUB: 'ถึง {d}', D0_SUB: 'ถึง {d} แล้วหมดสิทธิ์', END_L: 'รอบใหม่จบวันที่', END_NOTE: 'เลื่อนได้ทีหลังที่ เพิ่มเติม → ทีม',
+  SUM_T: 'หลังกดส่งต่อ', S_CHIEF: '{n} เป็น Chief ทันที · รอบใหม่จบ {d}', S_R1: '{n} เป็น R1 สาย {t} ทันที', S_STAY: '{list} แก้ได้ถึง {d}',
+  S_ENDS: '{list} ใช้ได้ถึง {d} แล้วหมดสิทธิ์', S_KEEP: '{list} อยู่ต่อรอบใหม่', S_QR: 'QR เดิมใช้ไม่ได้ (สร้างใหม่ได้ที่ "เชิญ · QR")',
+  GO: 'ส่งต่อ Chief', GO_Q: 'แตะอีกครั้งเพื่อยืนยัน', GOING: 'กำลังส่งต่อ…', BACK_BTN: 'ย้อนกลับ',
+  // step 3
+  DONE_T: 'ส่งต่อแล้ว', DONE_S: 'คัดลอกข้อความนี้ส่งให้ {n}', COPY_MSG: 'คัดลอกข้อความ', COPY_LINK: 'คัดลอกลิงก์', COPIED: 'คัดลอกแล้ว ✓', COPY_FAIL: 'คัดลอกไม่ได้ — กดค้างที่ข้อความแล้วเลือกคัดลอก',
+  SHARE: 'แชร์…', FIN: 'เสร็จ', PART: 'ยังไม่สำเร็จ: R1 สาย {t} — {m}', PART_HINT: 'ใส่ R1 สายนี้ใหม่ได้ที่ เพิ่มเติม → ทีม',
+  // round card (ผังเตียง)
+  RB_LEFT: 'อีก {n} วันจบรอบ', RB_TODAY: 'วันนี้วันสุดท้ายของรอบ', RB_SUB: 'ถึงเวลาส่งต่อ Chief', RB_GO: 'ส่งต่อ Chief', RB_LATER: 'ไว้ก่อน',
+  ST_UNTIL: 'ถึง {d}', ST_R1: 'ตั้งวันจบรอบใหม่', ST_R2: 'เพิ่มทีมใหม่ {n} คน', ST_R3: 'ส่งข้อความเชิญ', ST_R3_DO: 'คัดลอก', ST_R4: 'เข้าแอปแล้ว {k}/{n}',
+  ST_WAIT: 'รอ {names}', ST_RESEND: 'ส่งอีกครั้ง', ST_HIDE: 'ซ่อน', ST_ALL: 'ทุกคนเข้าแอปแล้ว', ST_PICK: 'ส่งข้อความเชิญให้ใคร?',
+  // welcome (someone added lately)
+  W_HI: 'ยินดีต้อนรับ', WL_CHIEF: 'คุณเป็น Chief ของ {w}', WL_R1: 'คุณเป็น R1 สาย {t} ของ {w}', WL_R1_FREE: 'คุณเป็น R1 ของ {w}', WL_UNTIL: 'ใช้ได้ถึง {d}',
+  WL_TIP: 'ใกล้จบรอบ แอปจะเตือนที่หน้าผังเตียงให้ส่งต่อ Chief', WL_GO: 'เริ่มใช้งาน'
+};
+
+/* ======================= small shared bits ======================= */
+var HandoverX = {
+  /** "2026-12-13" → "อา. 13 ธ.ค." */
+  day: function (k) { return k ? new Date(Date.parse(k + 'T12:00:00+07:00')).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' }) : ''; },
+  EMAIL_RE: /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/,
+  nickOk: function (v) { return v.length >= 1 && v.length <= 20 && !/[<>]/.test(v); },
+  /** Read the round the way Team.gs handover does: the old round ends on term_end, or today when none / past. */
+  oldEnd: function (d) { var t = Dc.today(); return d.ward.term_end && d.ward.term_end >= t ? d.ward.term_end : t; },
+  check: function () { return U.icon(['M5 12.5l4.5 4.5L19 7.5'], 'hv-ck'); },
+  records: function () { return Store.get('handover') || {}; },
+  record: function (ward) { var r = HandoverX.records()[ward]; return r && Date.now() - r.at < 14 * 86400000 ? r : null; },
+  saveRecord: function (ward, rec) { var all = HandoverX.records(); if (rec) all[ward] = rec; else delete all[ward]; Store.set('handover', all); }
+};
+
+/* ======================= Handover — the 3 steps ======================= */
+var Handover = {
+  st: null,
+
+  blank: function (ward) { return { ward: ward, step: 1, chief: { email: '', nick: '' }, r1: {}, days: 3, end: '', armed: false, busy: false, res: null, who: 0, at: Date.now() }; },
+
+  /** One state per ward; a finished handover is kept for an hour (the message may still need copying), then a fresh start. */
+  ensure: function () {
+    var H = Handover, ward = App.state.wardId;
+    if (!H.st || H.st.ward !== ward || (H.st.res && Date.now() - H.st.res.at > 3600000)) H.st = H.blank(ward);
+    return H.st;
+  },
+
+  open: function () { Handover.ensure(); More.go('handover'); },
+
+  header: function (h) {
+    var H = Handover, S = STR.HAND, st = H.ensure(), w = App.ward();
+    var back = st.res ? U.el('button', { type: 'button', cls: 'lnk', id: 'hv-hback', text: STR.MORE.BACK, onclick: function () { More.go(''); } })
+      : st.step > 1 ? U.el('button', { type: 'button', cls: 'lnk', id: 'hv-hback', text: S.BACK, onclick: function () { H.go(st.step - 1); } })
+      : U.el('button', { type: 'button', cls: 'lnk', id: 'hv-hback', text: S.BACK_TEAM, onclick: function () { More.go('team'); } });
+    h.textContent = '';
+    h.appendChild(U.el('div', { cls: 'hrow' }, [back, U.el('div', { cls: 'ttl grow' }, [U.el('b', { text: S.TITLE }), U.el('span', { cls: 'sub', text: w ? w.ward_name : '' })])]));
+  },
+
+  go: function (step) { var st = Handover.ensure(); st.step = step; st.armed = false; App.render(); U.scrollTop(0); App.paintChrome(); },
+
+  render: function (sec) {
+    var H = Handover, S = STR.HAND, T = TeamView, st = H.ensure();
+    sec.textContent = '';
+    if (T.err && !T.data) return sec.appendChild(U.el('button', { type: 'button', cls: 'loadbar', text: S.FAIL, onclick: function () { T.load(); App.render(); } }));
+    if (!T.data) { T.ensureLoaded(); return sec.appendChild(U.el('p', { cls: 'note center', text: S.LOADING })); }
+    if (!st.end) st.end = Acct.clamp(Acct.add(HandoverX.oldEnd(T.data), 28));
+    var page = U.el('div', { cls: 'hv', 'data-step': String(st.res ? 3 : st.step) });
+    page.appendChild(H.stepper(st.res ? 3 : st.step));
+    var body = U.el('div', { cls: 'hv-page' });
+    page.appendChild(body);
+    (st.res ? H.step3 : st.step === 2 ? H.step2 : H.step1)(body, T.data);
+    sec.appendChild(page);
+  },
+
+  stepper: function (n) {
+    var S = STR.HAND;
+    return U.el('ol', { cls: 'hv-steps', 'aria-label': S.TITLE }, S.STEPS.map(function (t, i) {
+      var k = i + 1;
+      return U.el('li', { cls: k < n ? 'done' : k === n ? 'now' : '', 'aria-current': k === n ? 'step' : null }, [U.el('i', { 'aria-hidden': 'true' }), U.el('span', { text: k + '. ' + t })]);
+    }));
+  },
+
+  /** A sticky bar at the bottom of the page: the button is always under the thumb, even with the keyboard up. */
+  bar: function (kids) { return U.el('div', { cls: 'hv-bar' }, kids); },
+
+  /* ---------- step 1: who takes over ---------- */
+  step1: function (box, d) {
+    var H = Handover, S = STR.HAND, st = H.st, err = U.el('p', { cls: 'ferr hv-err', role: 'alert', hidden: 'hidden' });
+    box.appendChild(U.el('h2', { cls: 'hv-q', text: S.Q1 }));
+    var pair = function (v, label) {
+      var em = Form.input('email_' + label, { type: 'email', inputmode: 'email', autocapitalize: 'off', 'aria-label': S.EMAIL, placeholder: S.EMAIL, value: v.email });
+      var nk = Form.input('nick_' + label, { maxlength: '20', 'aria-label': S.NICK, placeholder: S.NICK, value: v.nick, autocapitalize: 'off' });
+      em.addEventListener('input', function () { v.email = em.value.trim(); em.classList.remove('bad'); err.hidden = true; });
+      nk.addEventListener('input', function () { v.nick = nk.value.replace(/\s+/g, ' ').trim(); nk.classList.remove('bad'); err.hidden = true; });
+      return { box: U.el('div', { cls: 'hv-pair' }, [em, nk]), em: em, nk: nk };
+    };
+    var c = pair(st.chief, 'chief');
+    box.appendChild(U.el('div', { cls: 'card hv-card' }, [U.el('h3', { text: S.CHIEF_L }), c.box]));
+    var r1 = U.el('div', { cls: 'card hv-card' }, [U.el('h3', { text: S.R1_L }), U.el('p', { cls: 'hv-note', text: S.R1_NOTE })]), fields = { chief: c };
+    d.ward.teams.forEach(function (t) {
+      var cur = d.members.filter(function (m) { return m.role === 'editor' && m.team === t; })[0], v = st.r1[t] = st.r1[t] || { email: '', nick: '' }, p = pair(v, 'r1' + t);
+      fields[t] = p;
+      r1.appendChild(U.el('div', { cls: 'hv-slot' }, [
+        U.el('div', { cls: 'hv-slothead' }, [U.el('span', { cls: 'sltag s' + t.toLowerCase(), text: t }), U.el('b', { text: U.fill(S.SLOT, { t: t }) }),
+          U.el('small', { text: cur ? U.fill(S.R1_NOW, { n: cur.nick }) : S.R1_EMPTY })]), p.box]));
+    });
+    box.appendChild(r1);
+    box.appendChild(err);
+    var next = U.el('button', { type: 'button', cls: 'btn', id: 'hv-next', text: S.NEXT, onclick: function () {
+      var bad = H.check1(d, fields);
+      if (bad) { err.textContent = bad.msg; err.hidden = false; if (bad.el) { bad.el.classList.add('bad'); bad.el.focus(); } return; }
+      H.go(2);
+    } });
+    box.appendChild(H.bar([next]));
+  },
+
+  /** The first thing wrong in step 1 → {msg, el} (el = the box to mark) · null = fine. R1 slots are optional, but whole or empty. */
+  check1: function (d, f) {
+    var S = STR.HAND, st = Handover.st, emails = {}, nicks = {}, bad = null;
+    var one = function (v, p, who) {
+      if (!HandoverX.EMAIL_RE.test(v.email)) return { msg: U.fill(S.E_EMAIL, { w: who }), el: p.em };
+      if (!HandoverX.nickOk(v.nick)) return { msg: U.fill(S.E_NICK, { w: who }), el: p.nk };
+      var e = v.email.toLowerCase(), n = v.nick.toLowerCase();
+      if (emails[e]) return { msg: S.E_SAME, el: p.em };
+      if (nicks[n]) return { msg: S.E_NICKSAME, el: p.nk };
+      emails[e] = nicks[n] = true; return null;
+    };
+    bad = one(st.chief, f.chief, S.W_CHIEF);
+    for (var i = 0; !bad && i < d.ward.teams.length; i++) {
+      var t = d.ward.teams[i], v = st.r1[t];
+      if (!v.email && !v.nick) continue;
+      if (!v.email || !v.nick) { bad = { msg: U.fill(S.E_HALF, { t: t }), el: v.email ? f[t].nk : f[t].em }; break; }
+      bad = one(v, f[t], U.fill(S.W_R1, { t: t }));
+    }
+    return bad;
+  },
+
+  /* ---------- the plan: what step 2 shows and what the commit sends — one source ---------- */
+  plan: function () {
+    var st = Handover.st, d = TeamView.data, old = HandoverX.oldEnd(d), stayD = st.days > 0 ? Acct.clamp(Acct.add(old, st.days)) : '';
+    var p = { chief: { email: st.chief.email, nick: st.chief.nick }, r1: [], keep: [], stay: {}, ends: {}, who: [], end: st.end, old: old, stayD: stayD, students: 0 };
+    var replaced = {};
+    d.ward.teams.forEach(function (t) {
+      var v = st.r1[t]; if (!v || !v.email) return;
+      var cur = d.members.filter(function (m) { return m.role === 'editor' && m.team === t; })[0];
+      p.r1.push({ team: t, email: v.email, nick: v.nick });
+      if (cur) replaced[cur.user_id] = true;
+    });
+    var at = function (k, m) { (p.ends[k] = p.ends[k] || []).push(m.nick); };
+    d.members.forEach(function (m) {
+      if (m.me || replaced[m.user_id]) {
+        if (stayD) p.stay[m.user_id] = stayD;
+        at(stayD || old, m); if (!m.me) p.who.push(m.nick);
+        return;
+      }
+      if (m.role === 'editor' && m.team && !m.until) { p.keep.push(m.user_id); at('', m); return; }
+      if (m.role === 'viewer') p.students++;
+      at(m.until && m.until < old ? m.until : old, m);
+    });
+    return p;
+  },
+
+  /* ---------- step 2: how long the old team can still edit, and the new round ---------- */
+  step2: function (box, d) {
+    var H = Handover, S = STR.HAND, st = H.st, p = H.plan(), old = HandoverX.oldEnd(d);
+    var who = [S.ME].concat(p.who), whoText = who.length > 1 ? who.slice(0, -1).join(', ') + ' ' + S.AND + ' ' + who[who.length - 1] : who[0];
+    var sum = U.el('div', { cls: 'hv-sum', id: 'ho-sum', 'aria-live': 'polite' });
+    var paint = function () {
+      var q = H.plan(); sum.textContent = '';
+      H.summaryLines(q).forEach(function (t, i) { sum.appendChild(U.el('div', { cls: 'hv-line' + (i === 0 ? ' first' : ''), text: t })); });
+    };
+    box.appendChild(U.el('h2', { cls: 'hv-q', text: S.Q2 }));
+    var opts = [[3, S.D3, S.D3_SUB, Acct.clamp(Acct.add(old, 3))], [7, S.D7, S.D7_SUB, Acct.clamp(Acct.add(old, 7))], [0, S.D0, S.D0_SUB, old]];
+    var list = U.el('div', { cls: 'hv-opts', role: 'radiogroup', 'aria-label': U.fill(S.STAY_Q, { who: whoText }) });
+    opts.forEach(function (o) {
+      var on = st.days === o[0], inp = U.el('input', { type: 'radio', name: 'hv-days', value: String(o[0]), checked: on ? 'checked' : null });
+      inp.addEventListener('change', function () { st.days = o[0]; st.armed = false; go.textContent = S.GO; go.classList.remove('dng'); paint(); });
+      list.appendChild(U.el('label', { cls: 'hv-opt' }, [inp, U.el('i', { 'aria-hidden': 'true' }),
+        U.el('span', {}, [U.el('b', { text: o[1] }), U.el('small', { text: U.fill(o[2], { d: HandoverX.day(o[3]) }) })])]));
+    });
+    box.appendChild(U.el('div', { cls: 'card hv-card' }, [U.el('h3', { text: U.fill(S.STAY_Q, { who: whoText }) }), list]));
+    var end = Form.input('term_end', { type: 'date', min: Acct.plus(1), max: Acct.plus(Acct.MAX_DAYS), 'aria-label': S.END_L });
+    end.value = st.end;
+    end.addEventListener('change', function () { if (end.value) { st.end = end.value; paint(); } });
+    box.appendChild(U.el('div', { cls: 'card hv-card' }, [U.el('h3', { text: S.END_L }), end, U.el('p', { cls: 'hv-note', text: S.END_NOTE })]));
+    var sumCard = U.el('div', { cls: 'card hv-card hv-sumcard' }, [U.el('h3', { text: S.SUM_T }), sum]);
+    box.appendChild(sumCard);
+    var go = U.el('button', { type: 'button', cls: 'btn', id: 'hv-go', text: S.GO, onclick: function () { H.confirm(go, sumCard); } });
+    box.appendChild(H.bar([U.el('button', { type: 'button', cls: 'btn sec hv-back', id: 'hv-back', text: S.BACK_BTN, onclick: function () { H.go(1); } }), go]));
+    paint();
+  },
+
+  /** The plan as sentences (what the Chief confirms). */
+  summaryLines: function (p) {
+    var S = STR.HAND, out = [U.fill(S.S_CHIEF, { n: p.chief.nick, d: HandoverX.day(p.end) })];
+    p.r1.forEach(function (r) { out.push(U.fill(S.S_R1, { n: r.nick, t: r.team })); });
+    Object.keys(p.ends).sort().forEach(function (k) {
+      var list = p.ends[k].join(', ');
+      out.push(!k ? U.fill(S.S_KEEP, { list: list }) : U.fill(k === p.stayD ? S.S_STAY : S.S_ENDS, { list: list, d: HandoverX.day(k) }));
+    });
+    out.push(S.S_QR);
+    return out;
+  },
+
+  /** Nothing can be taken back → the button asks twice (6 s), like the old sheet did. */
+  confirm: function (btn, sumCard) {
+    var H = Handover, S = STR.HAND, st = H.st;
+    if (st.busy) return;
+    if (!st.armed) {
+      st.armed = true; btn.textContent = S.GO_Q; btn.classList.add('dng');
+      if (sumCard) sumCard.scrollIntoView({ block: 'center', behavior: 'smooth' });          // read it before the second tap
+      clearTimeout(H.armT); H.armT = setTimeout(function () { if (st.armed && !st.busy) { st.armed = false; btn.textContent = S.GO; btn.classList.remove('dng'); } }, 6000);
+      return;
+    }
+    H.commit(btn);
+  },
+
+  /** handover first (the Chief changes at once), then one replace per new R1. A step that fails says why; the rest still goes on. */
+  commit: function (btn) {
+    var H = Handover, S = STR.HAND, st = H.st, p = H.plan(), ward = App.state.wardId, res = { at: Date.now(), people: [], failed: [] };
+    st.busy = true; btn.disabled = true; btn.textContent = S.GOING; App.hold = (App.hold || 0) + 1;
+    var send = function (op, input) {
+      return Api.call('api_teamDo', [Token.get(), ward, U.reqId(), op, input], { retries: 2, delays: [2000, 5000], timeout: 30000 });
+    };
+    var end = function () { App.hold -= 1; st.busy = false; };
+    send('handover', { email: p.chief.email, nick: p.chief.nick, term_end: p.end, keep: p.keep, stay: p.stay }).then(function (r) {
+      if (ward !== App.state.wardId) return end();
+      if (!r.ok) { end(); st.armed = false; btn.disabled = false; btn.textContent = S.GO; btn.classList.remove('dng'); Toast.show(Api.msg(r), 'err'); App.flush(); return; }
+      TeamView.data = r.data.team; TeamView.syncRound();
+      res.people.push({ nick: p.chief.nick, email: p.chief.email, role: 'owner', team: '', uid: r.data.user_id });
+      var chain = Promise.resolve();
+      p.r1.forEach(function (x) {
+        chain = chain.then(function () {
+          return send('replace', { team: x.team, email: x.email, nick: x.nick, old_to: 'overlap', old_until: p.stayD || p.old }).then(function (rr) {
+            if (rr.ok) { TeamView.data = rr.data.team; res.people.push({ nick: x.nick, email: x.email, role: 'editor', team: x.team, uid: rr.data.user_id }); }
+            else res.failed.push({ team: x.team, msg: Api.msg(rr) });
+          });
+        });
+      });
+      return chain.then(function () {
+        end(); res.end = p.end; st.res = res;
+        HandoverX.saveRecord(ward, { at: res.at, end: p.end, uids: res.people.map(function (x) { return x.uid; }), copied: false });
+        TeamView.badge(); App.load(false, true);                      // my own role may have changed
+        App.render(); U.scrollTop(0); App.paintChrome(); App.flush();
+      });
+    });
+  },
+
+  /* ---------- step 3: the message ---------- */
+  step3: function (box) {
+    var H = Handover, S = STR.HAND, st = H.st, res = st.res, who = Math.min(st.who, res.people.length - 1);
+    var me = res.people[who];
+    box.appendChild(U.el('div', { cls: 'hv-done' }, [U.el('span', { cls: 'hv-badge' }, [HandoverX.check()]), U.el('div', {}, [U.el('h2', { cls: 'hv-q', text: S.DONE_T }),
+      U.el('p', { cls: 'hv-note', text: U.fill(S.DONE_S, { n: me.nick }) })])]));
+    if (res.people.length > 1) {
+      box.appendChild(U.el('div', { cls: 'seg rseg hv-who', role: 'radiogroup' }, res.people.map(function (x, i) {
+        return U.el('button', { type: 'button', role: 'radio', 'aria-checked': String(i === who), cls: i === who ? 'on' : '', 'data-i': String(i), text: x.nick,
+          onclick: function () { st.who = i; App.render(); } });
+      })));
+    }
+    var url = Invite.url(), text = Invite.text({ nick: me.nick, role: me.role, team: me.team, email: me.email, end: res.end });
+    box.appendChild(U.el('div', { cls: 'ivmsg hv-msg', id: 'iv-msg', text: text }));
+    var feedback = function (btn, label, ok) { btn.textContent = ok ? S.COPIED : S.COPY_FAIL; btn.classList.toggle('ok', ok); setTimeout(function () { btn.textContent = label; btn.classList.remove('ok'); }, 2200); };
+    var copy = U.el('button', { type: 'button', cls: 'btn', id: 'hv-copy', text: S.COPY_MSG, onclick: function () {
+      Detail.copy(text).then(function (ok) { feedback(copy, S.COPY_MSG, ok); if (ok) H.copied(); });
+    } });
+    var link = U.el('button', { type: 'button', cls: 'btn sec', id: 'hv-link', text: S.COPY_LINK, onclick: function () {
+      Detail.copy(url).then(function (ok) { feedback(link, S.COPY_LINK, ok); });
+    } });
+    var share = navigator.share ? U.el('button', { type: 'button', cls: 'btn ghost', id: 'hv-share', text: S.SHARE, onclick: function () {
+      try { navigator.share({ text: text }).then(H.copied).catch(function () { /* closed */ }); } catch (e) { /* not allowed here */ }
+    } }) : null;
+    box.appendChild(U.el('div', { cls: 'hv-acts' }, [copy, link, share]));
+    res.failed.forEach(function (f) { box.appendChild(U.el('div', { cls: 'msg warn hv-fail', text: U.fill(S.PART, { t: f.team, m: f.msg }) + ' · ' + S.PART_HINT })); });
+    box.appendChild(H.bar([U.el('button', { type: 'button', cls: 'btn', id: 'hv-fin', text: S.FIN, onclick: H.finish })]));
+  },
+
+  copied: function () {
+    var ward = App.state.wardId, r = HandoverX.record(ward);
+    if (r && !r.copied) { r.copied = true; HandoverX.saveRecord(ward, r); }
+  },
+
+  finish: function () { Handover.st = null; More.go(''); App.setTab('map'); }
+};
+
+/* ======================= RoundBar — one card on ผังเตียง (Chief) ======================= */
+var RoundBar = {
+  polled: 0, shown: false,
+
+  /** What the card says now → {sig, draw} or null. sig changes ⇒ repaint (a repaint every 15 s would flicker the buttons). */
+  spec: function () {
+    var w = App.ward(), snap = App.state.snap, S = STR.HAND;
+    if (!w || !snap || w.via === 'admin' || App.role() !== 'owner' || App.state.tab !== 'map') return null;
+    var rec = HandoverX.record(w.ward_id);
+    if (rec) return RoundBar.status(w, rec);
+    var left = w.term_end ? Acct.daysLeft(w.term_end) : null, today = Dc.today(), dis = Store.get('roundBar') || {};
+    if (left == null || left < 0 || left > 7 || dis[w.ward_id] === today) return null;
+    return { sig: ['start', left], draw: function (el) {
+      el.className = 'roundbar rb-start';
+      el.appendChild(U.el('div', { cls: 'rb-t' }, [U.el('b', { text: left === 0 ? S.RB_TODAY : U.fill(S.RB_LEFT, { n: left }) }), U.el('span', { text: HandoverX.day(w.term_end) })]));
+      el.appendChild(U.el('p', { cls: 'rb-s', text: S.RB_SUB }));
+      el.appendChild(U.el('div', { cls: 'rb-a' }, [
+        U.el('button', { type: 'button', cls: 'btn', id: 'rb-go', text: S.RB_GO, onclick: Handover.openFromBar }),
+        U.el('button', { type: 'button', cls: 'lnk', id: 'rb-later', text: S.RB_LATER, onclick: function () { dis[w.ward_id] = today; Store.set('roundBar', dis); RoundBar.paint(); } })]));
+    } };
+  },
+
+  /** After a handover: who has opened the app yet (from the team list; asked again at most every 60 s while this card is up). */
+  status: function (w, rec) {
+    var S = STR.HAND, T = TeamView, d = T.ward === w.ward_id ? T.data : null;
+    RoundBar.poll(!d);
+    if (!d) return null;
+    var mem = rec.uids.map(function (u) { return d.members.filter(function (m) { return m.user_id === u; })[0]; }).filter(function (m) { return m; });
+    if (!mem.length) { HandoverX.saveRecord(w.ward_id, null); return null; }
+    var waiting = mem.filter(function (m) { return !m.seen_at; }), k = mem.length - waiting.length;
+    if (!waiting.length) { HandoverX.saveRecord(w.ward_id, null); return null; }                      // everybody is in → the card has done its job
+    return { sig: ['status', rec.copied, mem.length, waiting.map(function (m) { return m.user_id; }).join()], draw: function (el) {
+      el.className = 'roundbar rb-status';
+      var row = function (done, text, act) {
+        return U.el('li', { cls: done ? 'done' : '' }, [U.el('span', { cls: 'rb-mark', 'aria-hidden': 'true' }, done ? [HandoverX.check()] : []), U.el('span', { cls: 'rb-tx', text: text }), act || null]);
+      };
+      el.appendChild(U.el('div', { cls: 'rb-t' }, [U.el('b', { text: S.TITLE }), U.el('span', { text: U.fill(S.ST_UNTIL, { d: HandoverX.day(rec.end) }) })]));
+      el.appendChild(U.el('ul', { cls: 'rb-list' }, [
+        row(true, S.ST_R1), row(true, U.fill(S.ST_R2, { n: mem.length })),
+        row(rec.copied, S.ST_R3, rec.copied ? null : U.el('button', { type: 'button', cls: 'lnk', id: 'rb-copy', text: S.ST_R3_DO, onclick: function () { RoundBar.resend(waiting); } })),
+        row(false, U.fill(S.ST_R4, { k: k, n: mem.length }) + ' · ' + U.fill(S.ST_WAIT, { names: waiting.map(function (m) { return m.nick; }).join(', ') }),
+          U.el('button', { type: 'button', cls: 'lnk', id: 'rb-resend', text: S.ST_RESEND, onclick: function () { RoundBar.resend(waiting); } }))]));
+      el.appendChild(U.el('button', { type: 'button', cls: 'lnk rb-hide', id: 'rb-hide', text: S.ST_HIDE, onclick: function () { HandoverX.saveRecord(w.ward_id, null); RoundBar.paint(); } }));
+    } };
+  },
+
+  /** The team list behind the status card (nothing is asked when no handover is waiting). */
+  poll: function (first) {
+    var T = TeamView, t = Date.now();
+    if (t - RoundBar.polled < (first ? 10000 : 60000)) return;
+    if (T.loading || document.visibilityState !== 'visible') return;
+    RoundBar.polled = t; T.load();
+  },
+
+  /** "ส่งอีกครั้ง": the invite sheet of the first one still waiting; with several, a short list to pick from. */
+  resend: function (waiting) {
+    var S = STR.HAND, open = function (m) { Sheet.close(); Invite.sheet({ nick: m.nick, role: m.role, team: m.team, hint: m.email_hint, end: m.end }); };
+    if (waiting.length === 1) return open(waiting[0]);
+    Sheet.open(S.ST_PICK, waiting.map(function (m) { return U.el('button', { type: 'button', cls: 'btn sec', text: m.nick, onclick: function () { open(m); } }); }), { kind: 'resend' });
+  },
+
+  paint: function () {
+    var el = U.$('roundbar'); if (!el) return;
+    var spec = RoundBar.spec(), sig = spec ? JSON.stringify(spec.sig) : '';
+    if (sig === (el.getAttribute('data-sig') || '')) return;
+    el.setAttribute('data-sig', sig); el.textContent = ''; el.hidden = !spec;
+    if (spec) spec.draw(el); else el.className = 'roundbar';
+    var on = !!spec;
+    if (on !== RoundBar.shown) { RoundBar.shown = on; if (window.BedMap && BedMap.size && U.$('bedgrid') && BedMap.size()) BedMap.fitTags(); }   // the grid is sized from the room left
+  }
+};
+Handover.openFromBar = function () { App.setTab('more'); Handover.open(); };
+
+/* ======================= Notices — after sign-in / ward switch: the welcome card, else the "my access ends soon" toast ======================= */
+var Notices = {
+  check: function () {
+    if (!Notices.welcome()) RoundNotice.check();
+  },
+
+  /** Someone added in the last 14 days (Chief / R1), once per ward and role: who they are now, until when, one button. */
+  welcome: function () {
+    var w = App.ward(), S = STR.HAND;
+    if (!w || w.via !== 'member' || (w.role !== 'owner' && w.role !== 'editor') || !w.added_at) return false;
+    if (Acct.daysLeft(w.added_at) < -14) return false;
+    var key = w.ward_id + ':' + w.role + ':' + w.added_at, seen = Store.get('welcomed') || {};
+    if (seen[key]) return false;
+    var mark = function () { seen[key] = 1; Store.set('welcomed', seen); };
+    var title = w.role === 'owner' ? U.fill(S.WL_CHIEF, { w: w.ward_name }) : w.team ? U.fill(S.WL_R1, { t: w.team, w: w.ward_name }) : U.fill(S.WL_R1_FREE, { w: w.ward_name });
+    var kids = [U.el('div', { cls: 'wl' }, [U.el('h2', { cls: 'wl-t', text: title }),
+      w.end ? U.el('p', { cls: 'wl-s', text: U.fill(S.WL_UNTIL, { d: HandoverX.day(w.end) }) }) : null,
+      w.role === 'owner' ? U.el('p', { cls: 'wl-tip', text: S.WL_TIP }) : null]),
+      U.el('button', { type: 'button', cls: 'btn', id: 'wl-go', text: S.WL_GO, onclick: function () { Sheet.close(); } })];
+    setTimeout(function () {
+      if (App.ward() !== w || Sheet.isOpen()) return;
+      Sheet.open(S.W_HI, kids, { kind: 'welcome', focus: '#wl-go', closeText: STR.SHEET.CLOSE, onClose: mark });
+    }, 900);
+    return true;
   }
 };
 </script>
