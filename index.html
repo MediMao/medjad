@@ -2265,6 +2265,29 @@ button.atile:disabled { cursor: default; }
 #printview .pv-frow.pv-tC::before, #printview .pv-prow.pv-tC::before { background: repeating-linear-gradient(to bottom, var(--pv-C) 0 .9mm, transparent .9mm 1.9mm); }
 .teamsn .seg button { min-width: 112px; }
 @media (max-width: 340px) { .segw .chip2 { padding: 0 8px; } .segw .chip2.ta::before, .segw .chip2.tb::before, .segw .chip2.tc::before { margin-right: 4px; } }
+/* ===================== 1.16.0: นศพ. ดู HN ทีละเตียง (Chief allows · logged) ===================== */
+.hnrow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; min-height: 36px; }
+.hnshow { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, transform .1s; }
+.hnshow::before { content: ""; width: 16px; height: 16px; background: currentColor; opacity: .7;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hnshow:active { transform: scale(.97); }
+.hnshow.busy { color: var(--muted); cursor: progress; }
+.hnshow.busy::before { -webkit-mask: none; mask: none; border-radius: 50%; background: none; border: 2px solid currentColor; border-right-color: transparent; animation: hnspin .7s linear infinite; box-sizing: border-box; }
+@keyframes hnspin { to { transform: rotate(360deg); } }
+.hnrow.on { animation: hnin .18s ease-out; }
+@keyframes hnin { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+.hnval { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: var(--text); user-select: text; -webkit-user-select: text; }
+.hnleft { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hnhide { margin-left: auto; height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.hnrow.ask { display: block; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); animation: hnin .18s ease-out; }
+.hnack { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.hnbtns { display: flex; gap: 8px; }
+.hnbtns .btn { flex: 1; }
+.wm.strong { opacity: .16; }
+@media (max-width: 360px) { .hnrow { gap: 6px 8px; } .hnval { font-size: 17px; } .hnleft { font-size: 11px; } .hnhide { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .hnrow.on, .hnrow.ask { animation: none; } .hnshow.busy::before { animation: none; } }
 </style>
 
 </head>
@@ -2339,7 +2362,7 @@ button.atile:disabled { cursor: default; }
   var q = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('=');
     try { q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* bad escape */ } });
   var exec = String(window.MEDJAD_EXEC || '');
-  return { app_version: "1.15.0", pages: true,
+  return { app_version: "1.16.0", pages: true,
     exec_url: /^https:\/\/script\.google\.com\/[^\s"'<>]+\/exec$/.test(exec) || /^http:\/\/127\.0\.0\.1:\d+\//.test(exec) ? exec : '',
     public_url: location.origin + location.pathname,
     k: /^[0-9a-f]{64}$/.test(q.k || '') ? q.k : '', join: /^[0-9a-f]{12}$/.test(q.j || '') ? q.j : '',
@@ -2830,6 +2853,7 @@ var App = {
     if (App.role() !== 'viewer') return true;
     var w = (App.state.snap && App.state.snap.ward) || {};
     if (what === 'hist') return w.stu_hist === '1';
+    if (what === 'hn') return w.stu_hn === '1';                          // 1.16.0: tap ดู HN one bed at a time (logged)
     if (what === 'tick') return w.stu_tasks === 'tick' || w.stu_tasks === 'add';
     if (what === 'add') return w.stu_tasks === 'add';
     if (what === 'names') return w.stu_hist === '1' || !!w.stu_tasks;   // tasks come with names, done ones too
@@ -2988,6 +3012,9 @@ var App = {
     var wm = U.$('wm'), s = App.state.snap, on = App.role() === 'viewer' && !!s && !U.$('scr-main').hidden;
     if (!on) { wm.hidden = true; return; }
     var text = ((s.me && s.me.display_name) || '') + ' · ' + ((s.me && s.me.user_id) || '');
+    var strong = !!(window.HnReveal && HnReveal.live());                // 1.16.0: an HN is on screen → darker + ward + date/time on every line
+    if (strong) { var w = App.ward() || {}, d = new Date(); text += ' · ' + (w.ward_name || '') + ' · ' + U.dateTh(d.toISOString()) + ' ' + U.hhmm(d); }
+    wm.classList.toggle('strong', strong);
     if (wm.getAttribute('data-t') !== text) {
       wm.textContent = ''; wm.setAttribute('data-t', text);
       for (var i = 0; i < 40; i++) wm.appendChild(U.el('span', { text: text }));
@@ -5787,6 +5814,9 @@ STR.DETAIL = {
   TICK: 'ติ๊กว่าเสร็จ: {t}', UNTICK: 'ยกเลิกการติ๊ก: {t}', DEL: 'ลบงาน: {t}', DEL_Q: 'ลบงาน “{t}” ?', DEL_NO: 'ไม่ลบ', DEL_YES: 'ลบ',
   CONSULT: 'Consult', CEDIT: 'Edit', NO_CONSULT: '—', ADD_CONSULT: '+ Add consult',
   MANAGE: 'จัดการเตียง', MOVE: 'ย้ายเตียง', XFER: 'Transfer…',
+  HN_SHOW: 'ดู HN', HN_BUSY: 'กำลังเปิด HN…', HN_LEFT: 'ซ่อนใน {s} วิ', HN_HIDE: 'ซ่อน', HN_LOGGED: 'บันทึกการดูแล้ว',
+  HN_ACK_T: 'ก่อนดู HN ครั้งแรก', HN_ACK: 'ใช้เพื่อดูแลผู้ป่วยเท่านั้น · ไม่แคปหน้าจอหรือส่งต่อ',
+  HN_ACK_OK: 'ยืนยัน และดู HN', HN_ACK_NO: 'ไม่ดู', HN_OFF: 'Chief ปิดการดู HN แล้ว',
   VIEW_ONLY: 'ดูอย่างเดียว', VIEWER_NOTE: 'viewer ไม่เห็น HN อายุ สิทธิ์ สรุปเคส และแผนการรักษา',
   VIEWER_NOTE_H: 'นศพ. ดูอย่างเดียว · ไม่เห็น HN ชื่อเต็ม อายุ สิทธิ์ Baseline Psychosocial และแผนกลับ', RO_EMPTY: '—',   // 1.11.0 (41 Q1)
   GONE: 'คนไข้เตียงนี้ถูกจำหน่ายหรือย้ายออกแล้ว', CLOSE: 'ปิด', UNSAVED_SW: 'ยังมีข้อความที่บันทึกไม่สำเร็จ แตะเตียงนั้นอีกครั้งเพื่อเปิด (ข้อความนั้นจะหาย)', EDIT_ID: 'แก้ชื่อ เพศ อายุ HN', TEAM_SET: 'เปลี่ยนเป็นสาย {t}',
@@ -5801,6 +5831,63 @@ STR.DETAIL = {
   TYPING: 'กำลังพิมพ์…', CONFLICT: 'มีคนแก้ข้อความนี้พร้อมกัน', THEIRS: 'ข้อความของอีกคน:', MINE: 'ใช้ของฉัน', USE_THEIRS: 'ใช้ของเขา',
   CONFLICT_ST: 'มีข้อความชนกัน · เลือกด้านล่าง', UNSAVED: 'ยังมีข้อความที่บันทึกไม่สำเร็จ แตะกลับอีกครั้งเพื่อออก (ข้อความนั้นจะหาย)',
   LATE: '{f} เตียง {b}: มีคนแก้พร้อมกัน ระบบเก็บข้อความของอีกคนไว้'
+};
+
+/** 1.16.0: นศพ. opens one patient's HN at a time — only when the Chief allows it (ward.stu_hn). The server sends it per tap and logs it
+    (hn_view), so the map never carries HNs and a screenshot holds one HN with the student's name, ward and time in the watermark.
+    The HN stays until the bed is closed or for 60 s · re-opening the same bed in that time shows it again without a new look.
+    The first time: a one-line promise (ack, logged once · remembered per user on this phone). */
+var HnReveal = {
+  S: 60, st: null, busy: '', asking: '', tick: 0,
+  ackKey: function () { var s = App.state.snap; return 'hnAck.' + ((s && s.me && s.me.user_id) || '') + '.' + App.state.wardId; },
+  live: function (pid) { var s = HnReveal.st; return !!s && s.until > Date.now() && (!pid || s.pid === pid) ? s : null; },
+  row: function (p) { var box = U.el('div', { cls: 'hnrow', id: 'd-hn', 'data-pid': p.patient_id }); HnReveal.fill(box, p.patient_id); return box; },
+  fill: function (box, pid) {
+    var D = STR.DETAIL, H = HnReveal, st = H.live(pid);
+    box.textContent = ''; box.className = 'hnrow' + (st ? ' on' : '') + (H.asking === pid ? ' ask' : '');
+    if (st) {
+      box.appendChild(U.el('span', { cls: 'hnval', text: 'HN ' + st.hn }));
+      box.appendChild(Detail.copyBtn(st.hn));
+      box.appendChild(U.el('span', { cls: 'hnleft', id: 'd-hn-left', role: 'timer', text: U.fill(D.HN_LEFT, { s: H.left() }) }));
+      box.appendChild(U.el('button', { type: 'button', cls: 'hnhide', text: D.HN_HIDE, onclick: function () { H.hide(); } }));
+      return;
+    }
+    if (H.asking === pid) {
+      box.appendChild(U.el('p', { cls: 'hnack' }, [U.el('b', { text: D.HN_ACK_T }), ' ', D.HN_ACK]));
+      box.appendChild(U.el('div', { cls: 'hnbtns' }, [
+        U.el('button', { type: 'button', cls: 'btn hnok', id: 'd-hn-ok', text: D.HN_ACK_OK, onclick: function () { H.load(pid, true); } }),
+        U.el('button', { type: 'button', cls: 'btn sec', text: D.HN_ACK_NO, onclick: function () { H.asking = ''; H.repaint(); } })]));
+      return;
+    }
+    var busy = H.busy === pid;
+    box.appendChild(U.el('button', { type: 'button', cls: 'hnshow' + (busy ? ' busy' : ''), id: 'd-hn-show', 'aria-busy': String(busy), text: busy ? D.HN_BUSY : D.HN_SHOW,
+      onclick: function () { if (H.busy) return; if (Store.get(H.ackKey())) H.load(pid, false); else { H.asking = pid; H.repaint(); } } }));
+  },
+  repaint: function () { var box = U.$('d-hn'); if (box) HnReveal.fill(box, box.getAttribute('data-pid')); },
+  left: function () { var s = HnReveal.st; return s ? Math.max(0, Math.ceil((s.until - Date.now()) / 1000)) : 0; },
+  load: function (pid, ack) {
+    var H = HnReveal, D = STR.DETAIL;
+    H.busy = pid; H.asking = ''; H.repaint();
+    Api.call('api_revealHn', [Token.get(), App.state.wardId, U.reqId(), { patient_id: pid, ack: ack }], { retries: 1 }).then(function (res) {
+      H.busy = '';
+      if (res && res.ok && res.data && res.data.hn) {
+        if (ack) Store.set(H.ackKey(), true);
+        H.st = { pid: pid, hn: String(res.data.hn), until: Date.now() + H.S * 1000 };
+        clearInterval(H.tick); H.tick = setInterval(H.step, 1000);
+        App.paintWm();
+      } else Toast.show(res && res.code === 'FORBIDDEN' ? D.HN_OFF : Api.msg(res), 'err');
+      H.repaint();
+    });
+  },
+  step: function () {
+    if (!HnReveal.live()) return HnReveal.hide();
+    var el = U.$('d-hn-left'); if (el) el.textContent = U.fill(STR.DETAIL.HN_LEFT, { s: HnReveal.left() });
+  },
+  hide: function () {
+    var H = HnReveal, had = !!H.st;
+    clearInterval(H.tick); H.tick = 0; H.st = null; H.asking = '';
+    if (had) { H.repaint(); App.paintWm(); }
+  }
 };
 
 var Detail = {
@@ -5878,9 +5965,9 @@ var Detail = {
       facts.insertBefore(Detail.roFact('allergy', D.F.allergy), facts.firstChild.nextSibling);
       var ro = function (f) { return U.el('div', { cls: 'card dcard rosec', 'data-f': f }, [U.el('h3', { text: D.SUB[f] }), U.el('div', { cls: 'roval', id: 'd-ro-' + f })]); };
       [headCard, grp('hist', [ro('dx'), ro('summary')]), grp('today', [tasks, ro('short_plan')]), grp('home', [ro('long_plan')]),
-       U.el('p', { cls: 'note vnote', text: D.VIEWER_NOTE_H })].forEach(function (x) { body.appendChild(x); });
+       U.el('p', { cls: 'note vnote', text: App.can('hn') ? D.VIEWER_NOTE_H.replace('HN ', '') : D.VIEWER_NOTE_H })].forEach(function (x) { body.appendChild(x); });
     } else if (v) {
-      [headCard, grp('today', [tasks]), grp('home', [planCard]), U.el('p', { cls: 'note vnote', text: D.VIEWER_NOTE })].forEach(function (x) { body.appendChild(x); });
+      [headCard, grp('today', [tasks]), grp('home', [planCard]), U.el('p', { cls: 'note vnote', text: App.can('hn') ? D.VIEWER_NOTE.replace('HN ', '') : D.VIEWER_NOTE })].forEach(function (x) { body.appendChild(x); });
     } else {
       // 1.12.0 (45 · r27): 2 buttons — ย้ายเตียง · D/C (กลับบ้าน / ย้ายวอร์ด / เสียชีวิต in one sheet: discharge.html)
       var manage = U.el('div', { cls: 'card dcard dmanage' }, [U.el('h3', { text: D.MANAGE }), U.el('div', { cls: 'two' }, [
@@ -5933,7 +6020,7 @@ var Detail = {
       setTimeout(function () { Detail.closeArmed = false; }, 5000);
       return;
     }
-    Autosave.flushAll(); Autosave.detach();
+    Autosave.flushAll(); Autosave.detach(); HnReveal.hide();            // 1.16.0: the HN goes with the bed
     U.$('detail').hidden = true; U.$('detail').textContent = ''; U.$('detail').classList.remove('full');
     document.body.classList.remove('indetail', 'dfull'); document.documentElement.classList.remove('kbopen');
     Detail.pid = ''; BedMap.markSel();
@@ -5982,7 +6069,7 @@ var Detail = {
   },
 
   /** 1.11.0: what the open page was built for (a นศพ.'s page is rebuilt when the Chief changes the setting). */
-  layoutKey: function () { return [App.role(), App.can('hist'), App.can('add')].join('|'); },
+  layoutKey: function () { return [App.role(), App.can('hist'), App.can('add'), App.can('hn')].join('|'); },
   /** 1.11.0 (41 · r26): a read-only fact row (นศพ.) — Admit · Allergy · ACP */
   roFact: function (f, label) {
     return U.el('div', { cls: 'fact rofact s-' + f }, [U.el('span', { cls: 'flabel', text: label }), U.el('div', { cls: 'fval', id: 'd-ro-' + f })]);
@@ -6162,7 +6249,7 @@ var Detail = {
           onclick: function () { Identity.open(Detail.patient()); } }, [p.name, U.el('span', { cls: 'pen', 'aria-hidden': 'true', text: ' ✎' })]));
     var meta = U.el('div', { cls: 'pmeta', text: v ? U.fill(D.META_V, { sex: p.sex, t: p.team })
                                                       : U.fill(D.META, { sex: p.sex, age: p.age, hn: p.hn }) });
-    if (v) return h.appendChild(meta);
+    if (v) { h.appendChild(meta); if (App.can('hn')) h.appendChild(HnReveal.row(p)); return; }   // 1.16.0: ดู HN (Chief allows)
     if (p.hn) meta.appendChild(Detail.copyBtn(p.hn));                  // r19.1 (owner 08:00): copy HN
     var seg = U.el('div', { cls: 'seg teamseg', role: 'group', 'aria-label': 'สาย' });
     var tl = Teams.list(); if (tl.indexOf(p.team) < 0 && Teams.known(p.team)) tl = tl.concat([p.team]);   // 1.15.0: a patient still on a สาย the ward no longer has
@@ -8095,7 +8182,8 @@ STR.LOGV = {
        session_revoked_limit: 'เครื่องเก่าถูกตัด (เกิน 5)', retention_run: 'งานรายวัน', retention_abort: 'งานรายวันหยุด (เกินกำหนด)',
        ward_open: 'เปิดวอร์ด', chief_approve: 'ตั้ง Chief', member_add: 'เพิ่มคน', member_join: 'ขอเข้า (QR)', member_approve: 'รับเข้าทีม',
        member_deny: 'ไม่รับ', member_remove: 'เอาออก', member_set: 'แก้สิทธิ์', member_replace: 'แทนที่ R1', term_change: 'เลื่อนวันจบรอบ',
-       handover: 'ส่งต่อ Chief', invite_reset: 'สร้าง QR', email_bind: 'ผูกอีเมล', admin_open: 'ผู้ดูแลระบบเปิดดู', print: 'พิมพ์' }
+       handover: 'ส่งต่อ Chief', invite_reset: 'สร้าง QR', email_bind: 'ผูกอีเมล', admin_open: 'ผู้ดูแลระบบเปิดดู', print: 'พิมพ์',
+       hn_view: 'นศพ. ดู HN', hn_ack: 'นศพ. ยืนยันข้อตกลงดู HN' }
 };
 
 var More = {
@@ -9491,9 +9579,10 @@ STR.TEAM = {
   TERM_NOTE: 'วันจบรอบเดียวกันทั้งทีม · หลังวันนี้ทุกคนหมดสิทธิ์เอง ยกเว้นคนที่ตั้งวันของตัวเองไว้ (ปุ่ม "จัดการ")',
   ST: { approving: 'กำลังรับ…', denying: 'กำลังปฏิเสธ…', approved: 'รับแล้ว · รอเครื่องน้อง', used: 'เข้าแอปแล้ว', denied: 'ไม่รับ', failed: 'ไม่สำเร็จ' },
   RETRY: 'ลองอีกครั้ง', ALL: 'รับทั้งหมด {n} คน', ALL_Q: 'เช็กรหัสครบแล้ว? แตะอีกครั้ง', RECENT: 'เพิ่งรับ', QR_COUNT: 'รอรับ {p} · รับแล้ว {a}',
-  STU_T: 'นศพ. ทำอะไรได้', STU_HIST: 'ประวัติคนไข้', STU_TASKS: 'งานค้าง', STU_H: [['', 'ไม่เห็น'], ['1', 'ดูได้']],
+  STU_T: 'นศพ. ทำอะไรได้', STU_HIST: 'ประวัติคนไข้', STU_TASKS: 'งานค้าง', STU_H: [['', 'ไม่เห็น'], ['1', 'ดูได้']], STU_HN: 'HN', STU_HN_O: [['', 'ไม่เห็น'], ['1', 'กดดูทีละเตียง']],
+  STU_HN_NOTE: 'กดดูทีละเตียง = น้องแตะ "ดู HN" ในหน้าเตียง · ขึ้น 60 วินาทีพร้อมลายน้ำชื่อน้อง วอร์ด และเวลา · ทุกครั้งบันทึกใน Log (Chief ดูได้ที่ เพิ่มเติม → Log) · HN ไม่ขึ้นบนผังเตียงเสมอ',
   STU_K: [['', 'ดูอย่างเดียว'], ['tick', 'ติ๊กเสร็จ'], ['add', 'ติ๊ก + เพิ่ม/แก้']],
-  STU_NOTE: 'นศพ. ไม่เห็น HN ชื่อเต็ม อายุ สิทธิ์ และแผนกลับเสมอ · แก้ประวัติไม่ได้ · "ติ๊ก + เพิ่ม/แก้" = ทำกับงานได้เหมือน R1 (ลบได้เฉพาะงานที่ตัวเองเพิ่ม) · ชื่อน้องขึ้นที่งาน', STU_RO: 'Chief เป็นคนตั้ง',
+  STU_NOTE: 'นศพ. ไม่เห็นชื่อเต็ม อายุ สิทธิ์ และแผนกลับเสมอ · เลขยาว 6 หลักขึ้นไปในประวัติ/งานถูกปิดเป็น •••••• · แก้ประวัติไม่ได้ · "ติ๊ก + เพิ่ม/แก้" = ทำกับงานได้เหมือน R1 (ลบได้เฉพาะงานที่ตัวเองเพิ่ม) · ชื่อน้องขึ้นที่งาน', STU_RO: 'Chief เป็นคนตั้ง',
   PEND: 'คำขอเข้าทีม (QR)', QR_WAIT: 'รอน้องสแกน… คำขอจะขึ้นตรงนี้ (ไม่ต้องออกจากหน้านี้)', PEND_NOTE: 'รับเมื่อรหัส 4 หลักตรงกับจอของน้อง · รับแล้ว = นศพ. ดูอย่างเดียว', NEW_PHONE: 'เครื่องใหม่', OK: 'รับ', NO: 'ไม่รับ',
   CHIEFS: 'Chief', ADMIN: 'ผู้ดูแลระบบ', R1: 'R1 (แก้ได้ทุกเตียง)', EMPTY_SLOT: 'ว่าง', PUT: 'ใส่ R1',
   STUDENTS: 'นศพ. · ดูอย่างเดียว', NONE: 'ยังไม่มี', QR_K: 'QR', EMAIL_K: 'อีเมล', ME: '(ฉัน)', UNTIL: 'ถึง {d}',
@@ -9890,6 +9979,7 @@ var TeamView = {
     };
     return U.el('div', { cls: 'card stucard' }, [U.el('h2', { text: S.STU_T }),
       line(S.STU_HIST, 'stu_hist', S.STU_H, w.stu_hist || ''), line(S.STU_TASKS, 'stu_tasks', S.STU_K, w.stu_tasks || ''),
+      line(S.STU_HN, 'stu_hn', S.STU_HN_O, w.stu_hn || ''), w.stu_hn === '1' ? U.el('p', { cls: 'note', text: S.STU_HN_NOTE }) : null,
       U.el('p', { cls: 'note', text: S.STU_NOTE + (own ? '' : ' · ' + S.STU_RO) })]);
   },
 
