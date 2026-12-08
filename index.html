@@ -2235,6 +2235,36 @@ button.atile:disabled { cursor: default; }
 .wl-t { font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; margin: 6px 0; }
 .wl-s { color: var(--text); font-size: 15px; }
 .wl-tip { margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+/* ===================== 1.15.0: สาย C (the Chief turns it on per ward · เพิ่มเติม → ตั้งค่าวอร์ด) =====================
+   C = raspberry (the only free hue: blue = A, orange = B, teal = brand, yellow = tasks, red = danger) · on screen the colour AND the
+   letter tell the สาย apart · on paper (black and white): A = solid, B = white outline + dashed bar, C = tinted outline + dotted bar. */
+:root { --teamC: #B8307A; --teamCfg: #FFFFFF; --c-hdr: #F08AB8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teamC: #F08AB8; --teamCfg: #2A0A1C; } }
+:root[data-theme="dark"] { --teamC: #F08AB8; --teamCfg: #2A0A1C; }
+.seg button.on.tc { background: var(--teamC); color: var(--teamCfg); }
+.bed.occ.tC::before { background: var(--teamC); }
+.bed.occ.tC .no { background: var(--teamC); color: var(--teamCfg); }
+.tcard.tC { border-left-color: var(--line); --tc: var(--teamC); }
+.tcard.tC .no { background: var(--teamC); color: var(--teamCfg); }
+.teamchip.tC { background: var(--teamC); color: var(--teamCfg); }
+.segopt.tc input:checked + span { background: var(--teamC); color: var(--teamCfg); }
+.rseg button.on.tc { background: var(--teamC); color: var(--teamCfg); }
+.segw .chip2.tc.on { background: var(--hdr-on); color: var(--hdr-on-fg); }
+.segw .chip2.tc::before { content: ""; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--c-hdr); }
+.segw .chip2.tc.on::before { background: #B8307A; }
+.pchip.tC .no, .pgrid .tC .no { background: var(--teamC); color: var(--teamCfg); }
+.sltag.sc { background: var(--teamC); color: var(--teamCfg); }
+.av.sc { background: var(--teamC); color: var(--teamCfg); }
+.atile.tC { background: #FBEAF3; background: color-mix(in srgb, var(--teamC) 12%, var(--surface)); } .atile.tC b, .atile.tC span { color: #92205F; color: color-mix(in srgb, var(--teamC) 82%, var(--text)); }
+.atiles.a6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.atiles.a6 .atile b { font-size: 21px; }
+.atiles.a6 .atile span { font-size: 10.5px; }
+#printview { --pv-C: #B8307A; }
+#printview .pv-legend .pv-t.pv-c { background: #F1D2E2; color: #7A1750; box-shadow: inset 0 0 0 1pt var(--pv-C); margin-left: 1.6mm; }
+#printview .pv-tC .pv-no { background: #F1D2E2; color: #7A1750; box-shadow: inset 0 0 0 1.4pt var(--pv-C); }
+#printview .pv-frow.pv-tC::before, #printview .pv-prow.pv-tC::before { background: repeating-linear-gradient(to bottom, var(--pv-C) 0 .9mm, transparent .9mm 1.9mm); }
+.teamsn .seg button { min-width: 112px; }
+@media (max-width: 340px) { .segw .chip2 { padding: 0 8px; } .segw .chip2.ta::before, .segw .chip2.tb::before, .segw .chip2.tc::before { margin-right: 4px; } }
 </style>
 
 </head>
@@ -2309,7 +2339,7 @@ button.atile:disabled { cursor: default; }
   var q = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('=');
     try { q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* bad escape */ } });
   var exec = String(window.MEDJAD_EXEC || '');
-  return { app_version: "1.14.0", pages: true,
+  return { app_version: "1.15.0", pages: true,
     exec_url: /^https:\/\/script\.google\.com\/[^\s"'<>]+\/exec$/.test(exec) || /^http:\/\/127\.0\.0\.1:\d+\//.test(exec) ? exec : '',
     public_url: location.origin + location.pathname,
     k: /^[0-9a-f]{64}$/.test(q.k || '') ? q.k : '', join: /^[0-9a-f]{12}$/.test(q.j || '') ? q.j : '',
@@ -2451,6 +2481,19 @@ var U = {
 };
 
 /* ======================= Storage (wiped by iOS when the app closes — P1; never required) ======================= */
+/** 1.15.0: the สาย of this ward — the snapshot's ward.teams (['A','B'] or ['A','B','C']; the Chief sets it in เพิ่มเติม). One place for every สาย button. */
+var Teams = {
+  ALL: ['A', 'B', 'C'],
+  list: function () { var s = window.App && App.state && App.state.snap, t = s && s.ward && s.ward.teams; return t && t.length ? t : ['A', 'B']; },
+  has: function (t) { return Teams.list().indexOf(t) >= 0; },
+  /** class for a สาย button: ta / tb / tc */
+  btn: function (t) { return 't' + String(t).toLowerCase(); },
+  /** colour variable for a สาย: var(--teamA) … (unknown / empty → none) */
+  color: function (t) { return Teams.ALL.indexOf(t) >= 0 ? 'var(--team' + t + ')' : 'transparent'; },
+  /** a badge is drawn for a known สาย only */
+  known: function (t) { return Teams.ALL.indexOf(String(t || '').toUpperCase()) >= 0; }
+};
+
 var Store = {
   get: function (k) { try { var v = localStorage.getItem('medjad.' + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
   set: function (k, v) { try { localStorage.setItem('medjad.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
@@ -3672,7 +3715,7 @@ var Admit = {
     ]));
     f.appendChild(Form.field(A.HN, val(Form.input('hn', { inputmode: 'numeric', pattern: '[0-9]*', maxlength: '8', enterkeyhint: 'done' }), k.hn)));
     f.appendChild(U.el('div', { cls: 'f' }, [U.el('span', { cls: 'flabel', text: A.TEAM }),
-      Form.toggles('team', [['A', U.fill(A.TEAM_X, { t: 'A' }), 'ta'], ['B', U.fill(A.TEAM_X, { t: 'B' }), 'tb']], k.team || (bed.zone === 'B' ? 'B' : 'A'))]));
+      Form.toggles('team', Teams.list().map(function (t) { return [t, U.fill(A.TEAM_X, { t: t }), Teams.btn(t)]; }), k.team || (bed.zone === 'B' ? 'B' : 'A'))]));
     f.appendChild(U.el('p', { cls: 'ferr', id: 'adm-err', role: 'alert', hidden: 'hidden' }));
     f.appendChild(U.el('div', { cls: 'bedpick', id: 'adm-pick', hidden: 'hidden' }));
     f.appendChild(U.el('button', { type: 'submit', cls: 'btn', id: 'adm-save', text: Admit.readmit ? A.SAVE_AGAIN : A.SAVE }));
@@ -4243,18 +4286,27 @@ var BedMap = {
   chips: function (state, after, small) {
     var M = STR.MAP, g = U.el('div', { cls: 'chips2' + (small ? ' sm' : ''), role: 'group', 'aria-label': 'กรองตามสาย' }), segw = U.el('span', { cls: 'segw' });   // r13: one segmented control
     g.appendChild(segw);
-    [['all', small ? M.ALL_SM : M.TEAM_ALL, ''], ['A', 'A', 'ta'], ['B', 'B', 'tb']].forEach(function (x) {
-      segw.appendChild(U.el('button', { type: 'button', 'data-k': x[0], cls: 'chip2 ' + x[2],
-        'aria-label': x[0] === 'all' ? M.TEAM_ALL : U.fill(M.TEAM, { t: x[0] }), text: x[1],
-        onclick: function () { state.team = x[0]; after(); } }));
-    });
+    /* 1.15.0: the สาย come from the ward (A B or A B C) · repainted when the Chief changes it (paintChips) */
+    g._fill = function () {
+      segw.textContent = '';
+      [['all', small ? M.ALL_SM : M.TEAM_ALL, '']].concat(Teams.list().map(function (t) { return [t, t, Teams.btn(t)]; })).forEach(function (x) {
+        segw.appendChild(U.el('button', { type: 'button', 'data-k': x[0], cls: 'chip2 ' + x[2],
+          'aria-label': x[0] === 'all' ? M.TEAM_ALL : U.fill(M.TEAM, { t: x[0] }), text: x[1],
+          onclick: function () { state.team = x[0]; after(); } }));
+      });
+    };
+    g._fill();
     return g;
   },
   paintChips: function (g, state) {
+    var want = ['all'].concat(Teams.list()).join(), have = Array.prototype.map.call(g.querySelectorAll('button[data-k]'), function (b) { return b.getAttribute('data-k'); }).join();
+    if (want !== have && g._fill) g._fill();
+    if (state.team !== 'all' && !Teams.has(state.team)) state.team = 'all';          // a สาย the ward no longer has → ทุกสาย
     Array.prototype.forEach.call(g.querySelectorAll('button[data-k]'), function (b) {
       var on = b.getAttribute('data-k') === state.team; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
     });
   },
+
 
   healthSheet: function () {
     var M = STR.MAP, list = (App.state.snap && App.state.snap.health) || [];
@@ -6113,9 +6165,10 @@ var Detail = {
     if (v) return h.appendChild(meta);
     if (p.hn) meta.appendChild(Detail.copyBtn(p.hn));                  // r19.1 (owner 08:00): copy HN
     var seg = U.el('div', { cls: 'seg teamseg', role: 'group', 'aria-label': 'สาย' });
-    ['A', 'B'].forEach(function (t) {
+    var tl = Teams.list(); if (tl.indexOf(p.team) < 0 && Teams.known(p.team)) tl = tl.concat([p.team]);   // 1.15.0: a patient still on a สาย the ward no longer has
+    tl.forEach(function (t) {
       var on = p.team === t;
-      seg.appendChild(U.el('button', { type: 'button', cls: (t === 'A' ? 'ta' : 'tb') + (on ? ' on' : ''), 'aria-pressed': String(on),
+      seg.appendChild(U.el('button', { type: 'button', cls: Teams.btn(t) + (on ? ' on' : ''), 'aria-pressed': String(on),
         'aria-label': U.fill(D.TEAM_SET, { t: t }), text: U.fill(D.TEAM, { t: t }), disabled: temp ? 'disabled' : null,
         onclick: function () { if (!on) Detail.setTeam(t); } }));
     });
@@ -6946,7 +6999,7 @@ var Tasks = {
       var ch = U.el('button', { type: 'button', cls: 'chip' + (on ? ' on' : ''), text: b.bed_no, disabled: p ? null : 'disabled',
         'aria-pressed': String(on), 'aria-label': U.fill(T.CHIP, { b: b.bed_no }),
         onclick: function () { if (pr.bed === b.bed_no) return; Tasks.sel[b.bed_no] = !Tasks.sel[b.bed_no]; Tasks.paintChips(); } });
-      ch.style.setProperty('--c', p ? (p.team === 'B' ? 'var(--teamB)' : 'var(--teamA)') : 'transparent');
+      ch.style.setProperty('--c', p ? (Teams.known(p.team) ? Teams.color(p.team) : 'var(--teamA)') : 'transparent');
       c.chips.appendChild(ch);
     });
     var n = Tasks.targets().length;
@@ -7377,7 +7430,7 @@ STR.PRINT = {
   K_FULL_D: 'ครบทุกบรรทัด', K_HAND_D: 'เฉพาะหัวข้อ', PREVIEW_N: 'ดูตัวอย่าง · {n} คน', SOLVED_GRAY: 'สีเทา', SOLVED_HIDE: 'ซ่อน',
   COUNT: '{n} คน', BACK: '‹ กลับ', GO: 'พิมพ์ / บันทึก PDF', INFO: '{k} · {n} คน · {p} หน้า · A4 {o}', NONE: 'ไม่มีคนไข้ในขอบเขตนี้',
   WARD_ALL: 'ทั้งวอร์ด', SCOPE_TEAM: 'สาย {t}', CONF: 'เอกสารลับ · ข้อมูลผู้ป่วย · พิมพ์โดย {who} · ข้อมูล {when}',
-  FOOT: 'MedJad · เม็ดจัด · ', FOOT_B: 'เอกสารลับ ข้อมูลผู้ป่วย', FOOT_2: ' — ห้ามส่งต่อ ทำลายเมื่อใช้เสร็จ', PAGE: 'หน้า {i} / {n}', LEG_A: 'สาย A', LEG_B: 'สาย B',
+  FOOT: 'MedJad · เม็ดจัด · ', FOOT_B: 'เอกสารลับ ข้อมูลผู้ป่วย', FOOT_2: ' — ห้ามส่งต่อ ทำลายเมื่อใช้เสร็จ', PAGE: 'หน้า {i} / {n}', LEG_A: 'สาย A', LEG_C: 'สาย C', LEG_B: 'สาย B',
   HEAD_LAND: ['Patient', 'U/D', 'Problem list', 'Today', 'Notes'], HEAD_PORT: ['U/D', 'Problem list', 'Today', 'Notes'], PROBS_B: 'Problems',
   HN: 'HN {hn}', COV: 'สิทธิ์ {c}', ADMIT: 'Admit {d}', ALLERGY: '⚠ ALLERGY', ACP: 'ACP', BASE: 'Baseline', PSY: 'Psychosocial', CONT: '(ต่อ)', NO_DX: '—',
   PENDING: 'PENDING', PLAN: 'PLAN', DCP: 'D/C PLANNING', DC_ON: ' (D/C: {d})', DC_LATE: ' (เลยแผน D/C: {d})', SOLVED_LINE: 'Improved / solved: ',
@@ -7459,7 +7512,7 @@ var PrintSheet = {
   open: function () {
     var R = STR.PRINT, s = App.state.snap; if (!s) return;
     var st = PrintSheet.st, go = U.el('button', { type: 'button', cls: 'btn', id: 'pv-preview' });
-    if (['all', 'A', 'B'].indexOf(st.scope) < 0) st.scope = 'all';
+    if (['all'].concat(Teams.list()).indexOf(st.scope) < 0) st.scope = 'all';
     var seg = function (opts, key) {
       var g = U.el('div', { cls: 'seg pseg', role: 'group', 'data-k': key });
       opts.forEach(function (o) { g.appendChild(U.el('button', { type: 'button', 'data-v': o[0], text: o[1], onclick: function () { st[key] = o[0]; paint(); } })); });
@@ -7472,7 +7525,7 @@ var PrintSheet = {
       return b;
     };
     var kinds = U.el('div', { cls: 'pkinds', role: 'group', 'data-k': 'kind', 'aria-label': R.KIND }, [card('full', R.FULLK, R.K_FULL_D), card('hand', R.HAND, R.K_HAND_D)]);
-    var who = seg([['all', R.ALL], ['A', U.fill(R.TEAM, { t: 'A' })], ['B', U.fill(R.TEAM, { t: 'B' })]], 'scope');
+    var who = seg([['all', R.ALL]].concat(Teams.list().map(function (t) { return [t, U.fill(R.TEAM, { t: t })]; })), 'scope');
     var ori = seg([['land', R.LAND], ['port', R.PORT]], 'o');
     var sol = seg([['gray', R.SOLVED_GRAY], ['hide', R.SOLVED_HIDE]], 'solved');
     var per = seg([['flow', R.PER_FLOW], ['one', R.PER_ONE]], 'per');   // 1.13.3
@@ -7651,7 +7704,8 @@ var PrintView = {
     var when = new Date(App.state.syncAt || Date.now()), ward = App.ward();
     var run = U.el('header', { cls: 'pv-run' }, [U.el('div', { cls: 'pv-brand' }, [Brand.el('pv-logo'), t('b', '', (ward && ward.ward_name) || ''),
         t('span', '', title),
-        U.el('span', { cls: 'pv-legend' }, [t('span', 'pv-t pv-a', 'A'), R.LEG_A, t('span', 'pv-t pv-b', 'B'), R.LEG_B])]),
+        U.el('span', { cls: 'pv-legend' }, [t('span', 'pv-t pv-a', 'A'), R.LEG_A, t('span', 'pv-t pv-b', 'B'), R.LEG_B]
+          .concat(Teams.has('C') ? [t('span', 'pv-t pv-c', 'C'), R.LEG_C] : []))]),
       t('div', 'pv-conf', U.fill(R.CONF, { who: me, when: U.dateTh(when.toISOString()) + ' ' + U.hhmm(when) }))]);
     if (!w.print_left && !w.print_right) return [run];
     return [run, U.el('div', { cls: 'pv-hdr' }, [U.el('div', { cls: 'pv-hl' }, [w.print_left ? Rich.render(w.print_left, { print: true }) : null]),
@@ -7789,7 +7843,7 @@ var ArchPrint = {
     fromI.addEventListener('change', onDate); toI.addEventListener('change', onDate);
     var rng = seg('range', [['today', A.TODAY], ['all', A.ALLARCH]], 'ap-range');
     var typ = seg('type', [['all', A.ALL]].concat(DcType.keys().map(function (k) { return [k, STR.DC.PICK[k]]; })), 'ap-type');
-    var tm = seg('team', [['all', A.ALL], ['A', 'A'], ['B', 'B']], 'ap-team');
+    var tm = seg('team', [['all', A.ALL]].concat(Teams.list().map(function (t) { return [t, t]; })), 'ap-team');
     var knd = seg('kind', [['hand', A.BRIEF], ['full', A.FULL]], 'ap-kind');
     var ori = seg('o', [['land', A.LAND], ['port', A.PORT]], 'ap-o');
     var per = seg('per', [['flow', STR.PRINT.PER_FLOW], ['one', STR.PRINT.PER_ONE]], 'ap-per');   // 1.13.3
@@ -8009,6 +8063,7 @@ STR.MORE = {
   DIAG_LIST: 'ล่าสุด 20 ครั้ง (ใหม่อยู่บน)', DIAG_ROW: '{name} · {rt} · server {ms} ms · {src}',
   DIAG_NOTE: 'src: rev-cache = ไม่เปลี่ยน ไม่เปิดไฟล์ · snap-cache = ใช้ผังที่จำไว้ · sheets-api / spreadsheetapp = อ่านชีตใหม่',
   ARCHIVE: 'คลังคนไข้ (10 วัน)', ARCHIVE_HINT: 'ดูประวัติ · สรุปจำหน่าย · กู้คืน', LOG: 'Log การใช้งาน', LOG_HINT: '100 รายการล่าสุด (owner)',
+  TEAMS_N: 'จำนวนสายในวอร์ด', TEAMS_2: '2 สาย (A B)', TEAMS_3: '3 สาย (A B C)', TEAMS_NOTE: 'เปิดสาย C เมื่อมี R1 สามคน · ลดกลับได้เมื่อไม่มีผู้ป่วยหรือ R1 อยู่สาย C',
   WARD_SET: 'ตั้งค่าวอร์ด', WARD_NOTE: 'owner เท่านั้น · ใช้กับทุกคนในวอร์ด', HEAVY: 'แผนกลับ "เยอะ" เมื่อถึง (คน/วัน)', LESS: 'ลดลง', MORE_N: 'เพิ่มขึ้น',
   PAPER: 'หัวกระดาษ', PAPER_NOTE: 'ขึ้นทุกหน้าของ PDF · ใช้ทั้งวอร์ด · owner และ editor แก้ได้', PAPER_EDIT: 'ตั้งค่า', LEFT: 'ซ้าย', RIGHT: 'ขวา',
   TEAM: 'ทีม / ชื่อน้อง', NONE_SET: '—',
@@ -8140,6 +8195,17 @@ var More = {
       U.el('p', { cls: 'note', text: R.PAPER_NOTE }), row(R.LEFT, val(w.print_left)), row(R.RIGHT, val(w.print_right))]);
   },
 
+  /** 1.15.0 (owner only): 2 or 3 สาย for the whole ward. 3 adds สาย C everywhere (filter · admit · print · team slots). The server refuses to go back to 2 while C is in use. */
+  teamsN: function () {
+    var R = STR.MORE, n = Teams.list().length, g = U.el('div', { cls: 'seg', role: 'group', 'aria-label': R.TEAMS_N, id: 'teams-n' });
+    [[2, R.TEAMS_2], [3, R.TEAMS_3]].forEach(function (o) {
+      var on = o[0] === n;
+      g.appendChild(U.el('button', { type: 'button', 'data-n': String(o[0]), cls: on ? 'on' : '', 'aria-pressed': String(on), text: o[1],
+        onclick: function () { if (on) return; Ops.run('api_setWardPrefs', { team_n: o[0] }, { apply: function (s) { s.ward = s.ward || {}; s.ward.teams = ['A', 'B', 'C'].slice(0, o[0]); } }); } }));
+    });
+    return g;
+  },
+
   /** v1.4 (#54, owner only): a day with ≥ n planned discharges is flagged yellow in แผนกลับ. Saved for the whole ward. */
   wardSet: function (snap) {
     var R = STR.MORE, n = Dc.heavy(), out = U.el('b', { cls: 'num', text: String(n) });
@@ -8149,6 +8215,8 @@ var More = {
     };
     return U.el('div', { cls: 'card' }, [U.el('h2', { text: R.WARD_SET }), U.el('p', { cls: 'note', text: R.WARD_NOTE }),
       U.el('div', { cls: 'kv setrow' }, [U.el('span', { text: R.HEAVY }), U.el('span', { cls: 'stepper' }, [step(-1, R.LESS), out, step(1, R.MORE_N)])]),
+      U.el('div', { cls: 'kv setrow teamsn' }, [U.el('span', { text: R.TEAMS_N }), More.teamsN()]),
+      U.el('p', { cls: 'note', text: R.TEAMS_NOTE }),
       ArchiveX.prefs()]);                                                // 1.13.2: was under the archive list
   },
 
@@ -8312,7 +8380,7 @@ var ArchiveView = {
     var tm = String(r.team || '').toUpperCase(), d = new Date(r.discharged_at), dm = isNaN(d) ? '' : U.dateTh(r.discharged_at).replace(/\s*\d+$/, '');
     var card = U.el('div', { cls: 'card acard' + (busy ? ' saving' : '') }, [
       U.el('button', { type: 'button', cls: 'aopen', 'aria-label': STR.CASEV.OPEN + ' ' + r.name, onclick: function () { CaseView.open(r); } }, [
-        tm === 'A' || tm === 'B' ? U.el('span', { cls: 'teamchip t' + tm, text: tm }) : U.el('span', { cls: 'teamchip', text: '–' }),
+        Teams.known(tm) ? U.el('span', { cls: 'teamchip t' + tm, text: tm }) : U.el('span', { cls: 'teamchip', text: '–' }),
         U.el('span', { cls: 'atext' }, [
           U.el('span', { cls: 'pname sm', text: r.name }),
           U.el('span', { cls: 'pmeta', text: U.fill(STR.CASEV.CARD_META, { hn: r.hn, b: r.last_bed_no || '—' }) }),
@@ -8889,7 +8957,7 @@ STR.CASEV = {
   SUM: 'สรุปจำหน่าย', FROM: 'ตั้งแต่ {d}',
   SET_L: 'นับตั้งแต่ (วันแรกของโรเตท)', P_MONTH: '1 {m}', P_28: '28 วันก่อน', P_TODAY: 'วันนี้', SET_SAVE: 'บันทึก',
   SET_NOTE: 'ทุกคนในวอร์ดเห็นช่วงเดียวกัน · R1 ดูได้ เปลี่ยนไม่ได้', LOADING: 'กำลังนับ…', FAIL: 'นับไม่สำเร็จ แตะเพื่อลองใหม่',
-  T_ALL: 'D/C ทั้งหมด', T_A: 'สาย A', T_B: 'สาย B', T_X: 'ย้ายวอร์ด',   // 1.12.0: + T_DEAD (5 ช่อง)
+  T_ALL: 'D/C ทั้งหมด', T_A: 'สาย A', T_B: 'สาย B', T_C: 'สาย C', T_X: 'ย้ายวอร์ด',   // 1.12.0: + T_DEAD (5 ช่อง)
   SEARCH: 'ค้นชื่อหรือ HN', NONE_TEAM: 'ไม่มีการ์ดของช่องนี้ในคลัง (ประวัติถูกลบแล้ว)', LIST_N: 'การ์ดในคลัง {n} คน',   // 1.13.2: ไม่มีแถบสายแล้ว — กรองที่ช่องสรุป
   CW: 'ชื่อวอร์ดในข้อความ consult', CW_PH: 'เช่น NVM 21S', CW_NOTE: 'ว่าง = ใช้ชื่อวอร์ด "{w}" · Chief เท่านั้น', CW_SAVE: 'บันทึก', CW_SAVED: 'บันทึกชื่อวอร์ดแล้ว',
   CW_BAD: 'ไม่เกิน 30 ตัว และไม่มีเครื่องหมาย < >',
@@ -9009,9 +9077,11 @@ var ArchiveX = {
         onclick: function () { X.pickTile(k); } }, [U.el('b', { text: String(n) }), U.el('span', { text: label })]);
     };
     var by = show.by || {};                                            // 5 ช่อง — ทั้งหมด (รวมเสียชีวิต) · A · B · ย้ายวอร์ด · เสียชีวิต
-    box.appendChild(U.el('div', { cls: 'atiles a5' + (stale ? ' stale' : ''), id: 'asum-tiles', 'aria-busy': String(stale) }, [
-      tile('all', show.total, C.T_ALL, 't0'), tile('A', show.team.A, C.T_A, 'tA'), tile('B', show.team.B, C.T_B, 'tB'),
-      tile('transfer_ward', by.transfer_ward || 0, C.T_X, 't0 tX'), tile('death', by.death || 0, C.T_DEAD, 't0 tD')]));
+    var showC = Teams.has('C') || (show.team.C || 0) > 0;   // 1.15.0: 6 boxes when the ward has a สาย C (or old C cases are still in the range)
+    box.appendChild(U.el('div', { cls: 'atiles ' + (showC ? 'a6' : 'a5') + (stale ? ' stale' : ''), id: 'asum-tiles', 'aria-busy': String(stale) }, [
+      tile('all', show.total, C.T_ALL, 't0'), tile('A', show.team.A, C.T_A, 'tA'), tile('B', show.team.B, C.T_B, 'tB')]
+      .concat(showC ? [tile('C', show.team.C || 0, C.T_C, 'tC')] : [])
+      .concat([tile('transfer_ward', by.transfer_ward || 0, C.T_X, 't0 tX'), tile('death', by.death || 0, C.T_DEAD, 't0 tD')])));
     if (X.err) box.appendChild(U.el('button', { type: 'button', cls: 'loadbar', text: C.FAIL, onclick: function () { X.err = false; X.paint(); } }));
     if (owner && X.setting && X.pick && X.pick !== (w.stats_from || '')) box.appendChild(U.el('p', { cls: 'note apv', text: C.PREVIEW }));
     else if (d) {
@@ -9135,7 +9205,7 @@ var CaseView = {
       U.el('div', { cls: 'cv-dc3', text: C.READONLY + (keepTo ? ' · ' + U.fill(C.KEEP, { d: keepTo }) : '') })]));
     var tm = String(p.team || '').toUpperCase();
     var who = U.el('div', { cls: 'card dcard cv-who' }, [
-      U.el('div', { cls: 'cv-name' }, [tm === 'A' || tm === 'B' ? U.el('span', { cls: 'teamchip t' + tm, text: tm }) : null, U.el('span', { cls: 'pname', text: p.name })].filter(Boolean)),
+      U.el('div', { cls: 'cv-name' }, [Teams.known(tm) ? U.el('span', { cls: 'teamchip t' + tm, text: tm }) : null, U.el('span', { cls: 'pname', text: p.name })].filter(Boolean)),
       U.el('div', { cls: 'pmeta', text: U.fill(C.META, { sex: p.sex || '', age: p.age == null ? '' : p.age, hn: p.hn || '—' }) })]);
     var facts = U.el('div', { cls: 'facts' });
     [['allergy', D.SEC.allergy], ['acp', D.SEC.acp], ['baseline', 'Baseline'], ['psychosocial', 'Psychosocial'], ['coverage', D.SEC.coverage]].forEach(function (f) {
