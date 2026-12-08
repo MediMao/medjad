@@ -2285,7 +2285,6 @@ button.atile:disabled { cursor: default; }
 .hnack { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
 .hnbtns { display: flex; gap: 8px; }
 .hnbtns .btn { flex: 1; }
-.wm.strong { opacity: .16; }
 @media (max-width: 360px) { .hnrow { gap: 6px 8px; } .hnval { font-size: 17px; } .hnleft { font-size: 11px; } .hnhide { padding: 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .hnrow.on, .hnrow.ask { animation: none; } .hnshow.busy::before { animation: none; } }
 </style>
@@ -3012,9 +3011,6 @@ var App = {
     var wm = U.$('wm'), s = App.state.snap, on = App.role() === 'viewer' && !!s && !U.$('scr-main').hidden;
     if (!on) { wm.hidden = true; return; }
     var text = ((s.me && s.me.display_name) || '') + ' · ' + ((s.me && s.me.user_id) || '');
-    var strong = !!(window.HnReveal && HnReveal.live());                // 1.16.0: an HN is on screen → darker + ward + date/time on every line
-    if (strong) { var w = App.ward() || {}, d = new Date(); text += ' · ' + (w.ward_name || '') + ' · ' + U.dateTh(d.toISOString()) + ' ' + U.hhmm(d); }
-    wm.classList.toggle('strong', strong);
     if (wm.getAttribute('data-t') !== text) {
       wm.textContent = ''; wm.setAttribute('data-t', text);
       for (var i = 0; i < 40; i++) wm.appendChild(U.el('span', { text: text }));
@@ -5834,8 +5830,9 @@ STR.DETAIL = {
 };
 
 /** 1.16.0: นศพ. opens one patient's HN at a time — only when the Chief allows it (ward.stu_hn). The server sends it per tap and logs it
-    (hn_view), so the map never carries HNs and a screenshot holds one HN with the student's name, ward and time in the watermark.
-    The HN stays until the bed is closed or for 60 s · re-opening the same bed in that time shows it again without a new look.
+    (hn_view) · the map never shows HNs.
+    1.16.0 (owner 8/12): the HN comes with the snapshot (Chief on) — on screen only after the tap · the Log call runs in the background.
+    The HN stays until the bed is closed or for 60 s.
     The first time: a one-line promise (ack, logged once · remembered per user on this phone). */
 var HnReveal = {
   S: 60, st: null, busy: '', asking: '', tick: 0,
@@ -5865,18 +5862,18 @@ var HnReveal = {
   },
   repaint: function () { var box = U.$('d-hn'); if (box) HnReveal.fill(box, box.getAttribute('data-pid')); },
   left: function () { var s = HnReveal.st; return s ? Math.max(0, Math.ceil((s.until - Date.now()) / 1000)) : 0; },
+  /** 1.16.0 (owner 8/12): the HN came with the snapshot → shown at once; the Log call goes in the background (no wait).
+      Chief turned it off meanwhile (FORBIDDEN) → hidden again. */
   load: function (pid, ack) {
-    var H = HnReveal, D = STR.DETAIL;
-    H.busy = pid; H.asking = ''; H.repaint();
-    Api.call('api_revealHn', [Token.get(), App.state.wardId, U.reqId(), { patient_id: pid, ack: ack }], { retries: 1 }).then(function (res) {
-      H.busy = '';
-      if (res && res.ok && res.data && res.data.hn) {
-        if (ack) Store.set(H.ackKey(), true);
-        H.st = { pid: pid, hn: String(res.data.hn), until: Date.now() + H.S * 1000 };
-        clearInterval(H.tick); H.tick = setInterval(H.step, 1000);
-        App.paintWm();
-      } else Toast.show(res && res.code === 'FORBIDDEN' ? D.HN_OFF : Api.msg(res), 'err');
-      H.repaint();
+    var H = HnReveal, D = STR.DETAIL, p = (App.state.snap.patients || []).filter(function (x) { return x.patient_id === pid; })[0];
+    H.asking = '';
+    if (!p || !p.hn) { H.repaint(); return Toast.show(D.HN_OFF, 'err'); }
+    if (ack) Store.set(H.ackKey(), true);
+    H.st = { pid: pid, hn: String(p.hn), until: Date.now() + H.S * 1000 };
+    clearInterval(H.tick); H.tick = setInterval(H.step, 1000);
+    H.repaint();
+    Api.call('api_revealHn', [Token.get(), App.state.wardId, U.reqId(), { patient_id: pid, ack: ack }], { retries: 2, delays: [3000, 9000] }).then(function (res) {
+      if (res && !res.ok && res.code === 'FORBIDDEN' && H.live(pid)) { H.hide(); Toast.show(D.HN_OFF, 'err'); }
     });
   },
   step: function () {
@@ -5886,7 +5883,7 @@ var HnReveal = {
   hide: function () {
     var H = HnReveal, had = !!H.st;
     clearInterval(H.tick); H.tick = 0; H.st = null; H.asking = '';
-    if (had) { H.repaint(); App.paintWm(); }
+    if (had) H.repaint();
   }
 };
 
@@ -9580,7 +9577,7 @@ STR.TEAM = {
   ST: { approving: 'กำลังรับ…', denying: 'กำลังปฏิเสธ…', approved: 'รับแล้ว · รอเครื่องน้อง', used: 'เข้าแอปแล้ว', denied: 'ไม่รับ', failed: 'ไม่สำเร็จ' },
   RETRY: 'ลองอีกครั้ง', ALL: 'รับทั้งหมด {n} คน', ALL_Q: 'เช็กรหัสครบแล้ว? แตะอีกครั้ง', RECENT: 'เพิ่งรับ', QR_COUNT: 'รอรับ {p} · รับแล้ว {a}',
   STU_T: 'นศพ. ทำอะไรได้', STU_HIST: 'ประวัติคนไข้', STU_TASKS: 'งานค้าง', STU_H: [['', 'ไม่เห็น'], ['1', 'ดูได้']], STU_HN: 'HN', STU_HN_O: [['', 'ไม่เห็น'], ['1', 'กดดูทีละเตียง']],
-  STU_HN_NOTE: 'กดดูทีละเตียง = น้องแตะ "ดู HN" ในหน้าเตียง · ขึ้น 60 วินาทีพร้อมลายน้ำชื่อน้อง วอร์ด และเวลา · ทุกครั้งบันทึกใน Log (Chief ดูได้ที่ เพิ่มเติม → Log) · HN ไม่ขึ้นบนผังเตียงเสมอ',
+  STU_HN_NOTE: 'กดดูทีละเตียง = น้องแตะ "ดู HN" ในหน้าเตียง · ขึ้นทันที 60 วินาที · ทุกครั้งบันทึกใน Log (Chief ดูได้ที่ เพิ่มเติม → Log) · HN ไม่ขึ้นบนผังเตียงเสมอ',
   STU_K: [['', 'ดูอย่างเดียว'], ['tick', 'ติ๊กเสร็จ'], ['add', 'ติ๊ก + เพิ่ม/แก้']],
   STU_NOTE: 'นศพ. ไม่เห็นชื่อเต็ม อายุ สิทธิ์ และแผนกลับเสมอ · เลขยาว 6 หลักขึ้นไปในประวัติ/งานถูกปิดเป็น •••••• · แก้ประวัติไม่ได้ · "ติ๊ก + เพิ่ม/แก้" = ทำกับงานได้เหมือน R1 (ลบได้เฉพาะงานที่ตัวเองเพิ่ม) · ชื่อน้องขึ้นที่งาน', STU_RO: 'Chief เป็นคนตั้ง',
   PEND: 'คำขอเข้าทีม (QR)', QR_WAIT: 'รอน้องสแกน… คำขอจะขึ้นตรงนี้ (ไม่ต้องออกจากหน้านี้)', PEND_NOTE: 'รับเมื่อรหัส 4 หลักตรงกับจอของน้อง · รับแล้ว = นศพ. ดูอย่างเดียว', NEW_PHONE: 'เครื่องใหม่', OK: 'รับ', NO: 'ไม่รับ',
