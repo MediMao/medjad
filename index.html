@@ -2287,6 +2287,27 @@ button.atile:disabled { cursor: default; }
 .hnbtns .btn { flex: 1; }
 @media (max-width: 360px) { .hnrow { gap: 6px 8px; } .hnval { font-size: 17px; } .hnleft { font-size: 11px; } .hnhide { padding: 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .hnrow.on, .hnrow.ask { animation: none; } .hnshow.busy::before { animation: none; } }
+/* ===================== 1.16.1: list view — row 3 = main Dx (first open # problem) · owner/editor only ===================== */
+/* type scale (one look, three steps): name 16/600 text  >  Dx 13.5/500 text-82%  >  HN · sex age 12.5/600 muted
+   · Dx sits closer to the name (2 px) than the HN row does → it reads as "this person's problem" · no Dx = no line, rows centred */
+#bedgrid.ls.dxon .slot { height: 80px; }
+:root:is([data-size="m"], [data-size="l"]) #tab-map #bedgrid.ls.dxon .slot { height: calc(80px * var(--zs)); }
+/* spacer rows (1fr) above and below keep the lines centred while the bed tile still fills the card's full height */
+#bedgrid.ls.dxon .bed.occ { grid-template-rows: 1fr auto auto 1fr; grid-template-areas: "no . ." "no id bd" "no r2 r2" "no . ."; row-gap: 0; }
+#bedgrid.ls.dxon .bed.occ .no { grid-row: 1 / -1; }
+#bedgrid.ls.dxon .bed.occ .r2 { margin-top: 3px; }
+#bedgrid.ls .bed.occ.hasdx { grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: "no . ." "no id bd" "no r2 r2" "no dx dx" "no . ."; }
+#bedgrid.ls .bed.occ.hasdx .dxl { margin-top: 1px; }
+.ls .bed .dxl { grid-area: dx; display: flex; align-items: center; gap: 6px; min-width: 0; padding-right: 2px; white-space: nowrap; }
+.ls .bed .dxt { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; font-weight: 500; line-height: 1.35;
+  color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
+.ls .bed .dxm { flex: none; display: inline-flex; align-items: center; height: 17px; padding: 0 5px; border-radius: 5px; background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--line); font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ls .bed .dxl.solved .dxt { color: var(--faint); font-weight: 400; }
+:root:is([data-size="m"], [data-size="l"]) #tab-map .ls .bed .dxt { font-size: calc(13.5px * var(--zs)); }
+:root:is([data-size="m"], [data-size="l"]) #tab-map .ls .bed .dxm { font-size: calc(11.5px * var(--zs)); height: calc(17px * var(--zs)); }
+.bed.occ.sel .dxm { background: var(--surface); }
+@media (hover: hover) and (pointer: fine) { .bed.occ:hover .dxm { background: var(--surface); } }
 </style>
 
 </head>
@@ -2361,7 +2382,7 @@ button.atile:disabled { cursor: default; }
   var q = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('=');
     try { q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* bad escape */ } });
   var exec = String(window.MEDJAD_EXEC || '');
-  return { app_version: "1.16.0", pages: true,
+  return { app_version: "1.16.1", pages: true,
     exec_url: /^https:\/\/script\.google\.com\/[^\s"'<>]+\/exec$/.test(exec) || /^http:\/\/127\.0\.0\.1:\d+\//.test(exec) ? exec : '',
     public_url: location.origin + location.pathname,
     k: /^[0-9a-f]{64}$/.test(q.k || '') ? q.k : '', join: /^[0-9a-f]{12}$/.test(q.j || '') ? q.j : '',
@@ -4153,6 +4174,7 @@ STR.MAP = {
   HEALTH_BTN: 'ข้อมูลผิดปกติ {n} รายการ', HEALTH_TITLE: 'ข้อมูลผิดปกติ (owner เห็นคนเดียว)', HEALTH_NOTE: 'มักเกิดจากการแก้ชีตด้วยมือ — แก้ในชีต Patients/Beds แล้วกด ⟳',
   H: { dup_bed: 'เตียง {b} มีคนไข้ {n} คน', bed_not_in_map: 'มีคนไข้อยู่เตียง {b} ซึ่งไม่มี/ปิดในผัง', no_bed: 'มีคนไข้ active ที่ไม่มีเลขเตียง' },
   ARIA_BED: 'เตียง {b} {name} {id}สาย {t} งานค้าง {n}{c}', ARIA_FREE: 'เตียง {b} ว่าง',
+  ARIA_DXM: ' และอีก {n} problem',   // 1.16.1
   ARIA_HN: 'HN {hn} {sex} {age} ปี ', ARIA_SEX: '{sex} ', ARIA_C: ' consult {list}', AGE_Y: 'อายุ {a} ปี',
   // 1.8.5 (owner 16/11): ติดดาวเคสที่จะโฟกัส · เก็บในเครื่องนี้ (ไม่ส่ง server) · การ์ด 2 ช่อง / รายการ = ดาวขึ้นก่อน
   FAV_BTN: 'ติดดาวเคสที่จะโฟกัส', FAV_BTN_N: 'ติดดาว {n} เคส · แตะเพื่อเลือก', FAV_PICK: 'แตะการ์ด = ติดดาว / เอาออก', FAV_PICK_N: '★ {n} · แตะการ์ด = ติด / เอาออก',
@@ -4389,7 +4411,7 @@ var BedMap = {
     BedMap.gridKey = key; BedMap.slots = {};
     Object.keys(BedMap.sig).forEach(function (k) { BedMap.sig[k] = ''; });   // card layout differs per view
     sec.textContent = ''; sec.className = App.role() === 'viewer' ? 'viewer' : '';
-    var grid = U.el('div', { cls: 'bedgrid ' + L, id: 'bedgrid' });
+    var grid = U.el('div', { cls: 'bedgrid ' + L + (L === 'ls' && App.role() !== 'viewer' ? ' dxon' : ''), id: 'bedgrid' });   // 1.16.1: dxon = taller rows (Dx line)
     var slot = function (b) {
       var s = U.el('div', { cls: 'slot', 'data-bed': b.bed_no }, [
         U.el('button', { type: 'button', cls: 'bed empty', 'aria-label': U.fill(M.ARIA_FREE, { b: b.bed_no }) },
@@ -4473,7 +4495,8 @@ var BedMap = {
     var open = ix.open[p.patient_id] || 0, cons = ix.cons[p.patient_id] || [], temp = Guess.isTemp(p.patient_id);
     var mark = temp ? '' : Dc.status(p);                                // v1.4 (#51): small house · 1.8.5: today (ทึบ) / ahead (โปร่ง) / late
     var fav = !temp && Fav.has(p.patient_id), pick = BedMap.st.picking && !temp;   // 1.8.5: ★ · pick = โหมดติดหลายเคส (ปุ่ม ★ บนหัว)
-    var sig = [p.bed_no, p.name, p.sex, p.age, p.hn, p.team, cons.join(','), open, svc, L, viewer, temp, mark, mark === 'ahead' ? Dc.ahead(p)[0] : '', fav, pick, ix.svcSig].join('|');   // 1.8.1: + unit names / colours
+    var dx = L === 'ls' && !viewer ? Rich.mainDx(p.dx) : null;          // 1.16.1: list view row 3 = main Dx (viewer has no dx)
+    var sig = [p.bed_no, p.name, p.sex, p.age, p.hn, p.team, cons.join(','), open, svc, L, viewer, temp, mark, mark === 'ahead' ? Dc.ahead(p)[0] : '', fav, pick, ix.svcSig, dx ? dx.text + '\u0001' + dx.more + (dx.solved ? 's' : '') : ''].join('|');   // 1.8.1: + unit names / colours
     if (BedMap.sig[p.patient_id] === sig) return false;
     BedMap.sig[p.patient_id] = sig;
     c.edBuilt = false; c.dirty = false; c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0');
@@ -4486,7 +4509,7 @@ var BedMap = {
     var name = U.el('span', { cls: 'nm' }, [U.el('span', { cls: 'first', text: sn.first, 'data-fn': fullName || null }), sn.ini ? U.el('span', { cls: 'ini', text: sn.ini }) : null, L === 'ls' ? null : sx()]);
     var sexLong = (STR.SEX[p.sex] || p.sex) + (!viewer && p.age != null ? ' ' + U.fill(M.AGE_Y, { a: p.age }) : '');
     var bd = open ? U.el('span', { cls: 'bd', 'aria-hidden': 'true', text: String(open) }) : null;
-    c.className = 'bed occ t' + p.team + (temp ? ' saving' : '') + (fav ? ' fav' : '') + (pick ? ' picking' : '');
+    c.className = 'bed occ t' + p.team + (temp ? ' saving' : '') + (fav ? ' fav' : '') + (pick ? ' picking' : '') + (dx ? ' hasdx' : '');
     c.textContent = '';
     c.appendChild(U.el('span', { cls: 'no', text: p.bed_no }));
     // 1.8.5: ★ / ☆ on every card (owner 14:31: แตะดาวบนการ์ดได้เลย ไม่ต้องเข้าโหมดก่อน). การ์ด 2 ช่อง / รายการ = next to the house in the HN row ·
@@ -4495,12 +4518,17 @@ var BedMap = {
     if (L === 'ls') c.appendChild(U.el('span', { cls: 'id' }, [hn ? U.el('span', { cls: 'hn' }, [U.el('i', { text: 'HN ' }), p.hn]) : null, U.el('span', { cls: 'sxl', text: sexLong }), starTop, mark ? Dc.mark(mark, p) : null]));
     else c.appendChild(U.el('span', { cls: 'id' }, [hn, starTop, mark ? Dc.mark(mark, p) : null]));   // v1.4.1 F16: in the HN row, right edge = the age's
     // 1.6.2 (24 §1): list view = row 2 (name + consult chips) is its own row → a long chip can no longer narrow row 1 (age, house)
-    if (L === 'ls') { c.appendChild(U.el('span', { cls: 'r2' }, [name, U.el('span', { cls: 'r3' }, [BedMap.tags(cons, ix)])])); if (bd) c.appendChild(bd); }
+    if (L === 'ls') {
+      c.appendChild(U.el('span', { cls: 'r2' }, [name, U.el('span', { cls: 'r3' }, [BedMap.tags(cons, ix)])])); if (bd) c.appendChild(bd);
+      // 1.16.1: one line, cut with "…" by CSS · +N (other open problems) never cut · no Problem list = no line at all
+      if (dx) c.appendChild(U.el('span', { cls: 'dxl' + (dx.solved ? ' solved' : ''), title: dx.text }, [U.el('span', { cls: 'dxt', text: dx.text }),
+        dx.more ? U.el('span', { cls: 'dxm', text: '+' + dx.more, 'aria-hidden': 'true' }) : null]));
+    }
     else { c.appendChild(name); c.appendChild(U.el('span', { cls: 'r3' }, [starLow, BedMap.tags(cons, ix), bd])); }
     if (temp) c.appendChild(U.el('span', { cls: 'savingtx', text: M.SAVING }));
     c.setAttribute('aria-label', (pick ? (fav ? M.ARIA_FAV_ON : M.ARIA_FAV_OFF) + ' · ' : fav ? M.ARIA_FAV : '') + U.fill(M.ARIA_BED, { b: p.bed_no, name: U.shortText(p.name), t: p.team, n: open,
       id: viewer ? U.fill(M.ARIA_SEX, { sex: STR.SEX[p.sex] || p.sex }) : U.fill(M.ARIA_HN, { hn: p.hn, sex: STR.SEX[p.sex] || p.sex, age: p.age }),
-      c: cons.length ? U.fill(M.ARIA_C, { list: cons.map(function (k) { return Svc.get(ix.snap, k).name; }).join(' ') }) : '' }));
+      c: cons.length ? U.fill(M.ARIA_C, { list: cons.map(function (k) { return Svc.get(ix.snap, k).name; }).join(' ') }) : '' }) + (dx ? ' · ' + dx.text + (dx.more ? U.fill(M.ARIA_DXM, { n: dx.more }) : '') : ''));
     if (temp) c.setAttribute('aria-busy', 'true'); else c.removeAttribute('aria-busy');
     if (pick) c.setAttribute('aria-pressed', String(fav)); else c.removeAttribute('aria-pressed');
     return true;
@@ -5104,6 +5132,16 @@ var Rich = {
     if (h.length) return h.join(' · ');
     var first = Rich.lines(text).filter(function (o) { return o.kind !== 'blank'; })[0];
     return first ? Rich.plain(first.body) : '';
+  },
+  /** 1.16.1: the main Dx for the list-view card — the first OPEN head, +N = the other open heads. No heads → the first line
+      (bullet / ☐ marks off). All heads solved → the first head, solved:true (drawn gray). Empty → null (the card shows nothing). */
+  mainDx: function (text) {
+    var L = Rich.lines(text), hs = L.filter(function (o) { return o.kind === 'head'; }), open = hs.filter(function (h) { return !h.solved; });
+    var pick = function (o) { return Rich.plain(String(o.body || '').replace(/\s+/g, ' ')); };
+    if (open.length) return { text: pick(open[0]), more: open.length - 1, solved: false };
+    if (hs.length) return { text: pick(hs[0]), more: 0, solved: true };
+    var first = L.filter(function (o) { return o.kind !== 'blank' && String(o.body || '').trim(); })[0];
+    return first ? { text: pick(first), more: 0, solved: false } : null;
   },
   /** ☐ → ☑ → ☐ on line n (keeps everything else exactly). */
   toggle: function (text, n) {
